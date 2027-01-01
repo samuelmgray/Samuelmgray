@@ -37,7 +37,7 @@
     "jobTitle": "Author",
     "email": "contact@samuelmgray.com",
     "genre": ["Erotic Fiction", "Dark Romance", "Psychological Erotica"],
-    "sameAs": ["https://www.amazon.com/author/samuelmgray"]
+    "sameAs": ["https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW"]
   }
   </script>
   <script type="application/ld+json">
@@ -898,8 +898,8 @@
       background:rgba(201,168,76,.16); border:1px solid rgba(201,168,76,.16);
     }
     .door{
-      position:relative; background:var(--ink-2); padding:2.4rem 1.8rem 2.1rem;
-      min-height:210px; display:flex; flex-direction:column; justify-content:flex-end;
+      position:relative; background:var(--ink-2); padding:2rem 1.8rem 2.1rem;
+      min-height:238px; display:flex; flex-direction:column; justify-content:flex-end;
       overflow:hidden; transition:background .5s ease;
     }
     .door::before{
@@ -907,8 +907,28 @@
       background:radial-gradient(120% 90% at 50% 120%, rgba(126,49,40,.5), transparent 70%);
       opacity:0; transition:opacity .55s ease;
     }
+    /* Tynn gulllinje som sveiper inn fra venstre langs underkanten */
+    .door::after{
+      content:''; position:absolute; left:0; right:0; bottom:0; height:1px;
+      background:linear-gradient(90deg, var(--gold), rgba(201,168,76,0));
+      transform:scaleX(0); transform-origin:left; opacity:.9;
+      transition:transform .6s cubic-bezier(.2,.8,.2,1);
+    }
     .door:hover, .door:focus-visible{background:var(--ink-3)}
     .door:hover::before, .door:focus-visible::before{opacity:1}
+    .door:hover::after, .door:focus-visible::after{transform:scaleX(1)}
+
+    /* Emblem: inline SVG som arver gullfargen via currentColor */
+    .door-emblem{
+      position:relative; display:block; width:46px; height:46px;
+      margin:0 0 auto; color:var(--gold); opacity:.5;
+      transition:opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1), filter .5s ease;
+    }
+    .door-emblem svg{width:100%; height:100%; display:block; overflow:visible}
+    .door:hover .door-emblem, .door:focus-visible .door-emblem{
+      opacity:1; transform:translateY(-3px) scale(1.07);
+      filter:drop-shadow(0 0 9px rgba(201,168,76,.4));
+    }
     .door-count{position:relative; font-size:.66rem; letter-spacing:.24em; text-transform:uppercase;
       color:var(--gold); margin-bottom:.6rem}
     .door-name{position:relative; font-size:1.5rem; font-weight:400; margin:0 0 .5rem; line-height:1.2}
@@ -926,10 +946,38 @@
     .door:hover .door-arrow, .door:focus-visible .door-arrow{opacity:1; transform:none}
     @media(max-width:900px){
       .doors{grid-template-columns:repeat(2,1fr)}
+      .door{min-height:214px}
+      .door-emblem{opacity:.8}
       .door-whisper{max-height:5rem; opacity:1}
       .door-arrow{opacity:1; transform:none}
     }
-    @media(max-width:520px){.doors{grid-template-columns:1fr}}
+    /* Mobil: dørene legges om til kompakte rader med emblemet som anker.
+       Uten dette blir de høye, nesten tomme rektangler. */
+    @media(max-width:560px){
+      .doors{grid-template-columns:1fr}
+      .door{
+        min-height:0; padding:1.35rem 1.45rem;
+        display:grid; grid-template-columns:44px 1fr;
+        grid-template-areas:
+          "emblem count"
+          "emblem name"
+          "emblem whisper"
+          "emblem arrow";
+        column-gap:1.15rem; row-gap:0; align-content:center;
+      }
+      .door-emblem{
+        grid-area:emblem; align-self:center; width:44px; height:44px;
+        margin:0; opacity:.85;
+      }
+      .door-count{grid-area:count; margin-bottom:.2rem}
+      .door-name{grid-area:name; font-size:1.32rem; margin:0}
+      .door-whisper{grid-area:whisper; font-size:.87rem; margin-top:.35rem; line-height:1.5}
+      .door-arrow{grid-area:arrow; margin-top:.55rem}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .door-emblem, .door::after{transition:none}
+      .door:hover .door-emblem, .door:focus-visible .door-emblem{transform:none}
+    }
 
     /* ================= HYLLEN ================= */
     .shelf{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(1rem,2.2vw,1.7rem)}
@@ -960,6 +1008,14 @@
     .card-title{font-size:1.08rem; font-weight:400; margin:0 0 .18rem; line-height:1.25}
     .card-price{font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--smoke); margin:0}
     .card-price b{color:var(--gold-pale); font-weight:400}
+    .card-buy{margin:.55rem 0 0; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase;
+      display:flex; flex-direction:column; align-items:flex-start; gap:.15rem}
+    .card-buy a{color:var(--gold); display:inline-block; padding:.35rem 0; min-height:44px}
+    .card-touch{display:none; margin:.4rem 0 0; color:var(--smoke); font-style:italic; font-size:.86rem; line-height:1.4}
+    .hero-book-ctas{margin:1rem 0 .85rem; display:flex; flex-wrap:wrap; gap:.6rem}
+    .hero-book-ctas .btn{margin:0}
+    .ladder-cta{display:flex; flex-wrap:wrap; gap:.7rem; align-items:center}
+    .ladder-cta .btn{margin:0}
     .card-badge{
       position:absolute; top:0; left:0; z-index:2; background:var(--gold); color:var(--ink);
       font-size:.58rem; letter-spacing:.16em; text-transform:uppercase; padding:.3rem .6rem;
@@ -972,8 +1028,13 @@
     .card-endcap .endcap-mark{display:block; color:var(--gold); font-size:1.5rem; margin-bottom:1rem}
     .card-endcap .endcap-count{color:var(--smoke); font-style:italic; font-size:.92rem; margin:0 0 1.2rem}
     .card-endcap .endcap-cta{font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold)}
-    @media(max-width:900px){.shelf{grid-template-columns:repeat(3,1fr)} .card-veil{display:none}}
+    @media(max-width:900px){.shelf{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:600px){.shelf{grid-template-columns:repeat(2,1fr)}}
+    /* Touch: hover never fires, so the hook must sit under the cover. */
+    @media (hover: none), (pointer: coarse){
+      .card-veil{display:none}
+      .card-touch{display:block}
+    }
 
     /* ================= SERIESTIGEN ================= */
     .ladder-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(2rem,5vw,4.5rem); align-items:center}
@@ -1191,6 +1252,9 @@
     .footer-name{font-size:.8rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin:0 0 1rem}
     .footer-copy, .footer-mature{color:var(--smoke); font-size:.78rem; margin:0 0 .4rem}
     .footer-mature{font-style:italic; opacity:.8}
+    .footer-nav{display:flex; flex-wrap:wrap; justify-content:center; gap:.55rem 1.15rem; margin:0 0 1rem}
+    .footer-nav a{font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--smoke)}
+    .footer-social{font-size:.78rem; color:var(--smoke); margin:0 0 .6rem}
 
     /* ================= REDUSERT BEVEGELSE ================= */
     @media (prefers-reduced-motion: reduce){
@@ -1199,6 +1263,17 @@
       .grain, .candle{display:none}
       html{scroll-behavior:auto}
     }
+  
+    .footer-nav{display:flex; flex-wrap:wrap; justify-content:center; gap:.55rem 1.15rem; margin:0 0 1rem}
+    .footer-nav a{font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mid-gray, var(--smoke, #888))}
+    .footer-nav a:hover{color:var(--gold, #c9a961)}
+    .footer-social{font-size:.78rem; color:var(--mid-gray, var(--smoke, #888)); margin:0 0 .6rem}
+    .footer-social a{color:var(--gold, #c9a961)}
+    .ku-btn,.buy-btn-ku{display:inline-block; margin-left:.5rem; padding:.45rem 1.1rem; font-size:.72rem;
+      letter-spacing:.13em; text-transform:uppercase; border:1px solid var(--gold, #c9a961);
+      color:var(--gold, #c9a961); background:transparent}
+    .ku-btn:hover,.buy-btn-ku:hover{background:var(--gold, #c9a961); color:#0a0a0a}
+
   </style>
 </head>
 <body>
@@ -1222,22 +1297,18 @@
   <div class="grain" aria-hidden="true"></div>
 
   <!-- ===== NAVIGATION ===== -->
-  <nav class="nav" id="mainNav">
-    <a href="#hero" class="nav-logo"><img src="assets/images/Logo/SMG_logo_transparent.png" alt="S. M. Gray" class="nav-logo-img" width="120" height="120" fetchpriority="low"></a>
+                <nav class="nav" id="mainNav">
+    <a href="#hero" class="nav-logo"><img src="assets/images/Logo/SMG_logo_transparent.png" alt="Samuel M. Gray" class="nav-logo-img" width="120" height="120"></a>
     <div class="nav-links" id="navLinks">
-      <a href="start-here.html">Start Here</a>
-      <a href="#doors" onclick="closeMenu()">Enter</a>
-      <a href="#shelf" onclick="closeMenu()">Works</a>
+      <a href="#hero" onclick="closeMenu()">Home</a>
+      <a href="start-here.html" onclick="closeMenu()">Start Here</a>
+      <a href="books.html" onclick="closeMenu()">The Library</a>
       <a href="#series" onclick="closeMenu()">Series</a>
       <a href="#free" onclick="closeMenu()">Read Free</a>
-      <a href="#about" onclick="closeMenu()">About</a>
       <a href="#newsletter" onclick="closeMenu()">Newsletter</a>
-      <a href="#confessions" onclick="closeMenu()">Confess</a>
       <a href="#contact" onclick="closeMenu()">Contact</a>
     </div>
-    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
   </nav>
 
 <main>
@@ -1263,12 +1334,14 @@
                    width="800" height="1280" fetchpriority="high" decoding="async">
             </div>
             <div class="hero-book-meta">
-              <span class="hero-book-label">The newest descent</span>
+              <span class="hero-book-label">Featured</span>
               <h2 class="hero-book-title">Shadow Play</h2>
               <p class="hero-book-hook">&ldquo;The most dangerous games are played in the dark.&rdquo;</p>
               <p class="hero-book-line">Erotic Novella &middot; 95 min &middot; <b>$3.99</b></p>
             </div>
           </a>
+          <p class="hero-book-ctas"><a class="btn" href="https://www.amazon.com/dp/B0HB13SHPQ" target="_blank" rel="noopener">Buy on Amazon — $3.99</a> <a class="btn btn-quiet" href="https://www.amazon.com/dp/B0HB13SHPQ" target="_blank" rel="noopener">Read free with Kindle Unlimited</a> <a class="btn btn-quiet" href="shadow-play.html">Details</a></p>
+          <p class="hero-book-line">Newest release: <a href="black-book-5-queens-gambit.html">Queen's Gambit</a></p>
         </div>
 <!-- /BUILD:HERO-BOOK -->
       </div>
@@ -1290,36 +1363,42 @@
         <div class="rise">
           <div class="doors">
             <a class="door" href="stories-games-and-dares.html">
+              <span class="door-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-12 32 32)"><rect x="18" y="18" width="28" height="28" rx="6"/><circle cx="26" cy="26" r="1.9" fill="currentColor" stroke="none"/><circle cx="38" cy="26" r="1.9" fill="currentColor" stroke="none"/><circle cx="32" cy="32" r="1.9" fill="currentColor" stroke="none"/><circle cx="26" cy="38" r="1.9" fill="currentColor" stroke="none"/><circle cx="38" cy="38" r="1.9" fill="currentColor" stroke="none"/></g></svg></span>
               <span class="door-count">Four stories</span>
               <h3 class="door-name">Games &amp; Dares</h3>
               <p class="door-whisper">It starts as a joke. Then someone raises the stakes, and nobody says stop.</p>
               <span class="door-arrow">Open &rarr;</span>
             </a>
             <a class="door" href="stories-power-and-surrender.html">
+              <span class="door-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21c0 14 7.5 22 18 22s18-8 18-22"/><path d="M32 43v3.5"/><circle cx="32" cy="51" r="5"/></svg></span>
               <span class="door-count">Nine stories</span>
               <h3 class="door-name">Power &amp; Surrender</h3>
               <p class="door-whisper">Someone holds the leash. It is rarely the one you expect, and never for long.</p>
               <span class="door-arrow">Open &rarr;</span>
             </a>
             <a class="door" href="stories-strangers.html">
+              <span class="door-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10c0 14 17 15 17 22s17 8 17 22"/><path d="M49 10c0 14-17 15-17 22s-17 8-17 22"/><circle cx="32" cy="32" r="2.4" fill="currentColor" stroke="none"/></svg></span>
               <span class="door-count">Four stories</span>
               <h3 class="door-name">Strangers</h3>
               <p class="door-whisper">A bus. A plane. A fitting room. No names exchanged, no line uncrossed.</p>
               <span class="door-arrow">Open &rarr;</span>
             </a>
             <a class="door" href="stories-watched.html">
+              <span class="door-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 32c7-11 14.5-16.5 21-16.5S46 21 53 32c-7 11-14.5 16.5-21 16.5S18 43 11 32z"/><circle cx="32" cy="32" r="6.5"/><circle cx="32" cy="32" r="2.2" fill="currentColor" stroke="none"/></svg></span>
               <span class="door-count">Seven stories</span>
               <h3 class="door-name">Watched</h3>
               <p class="door-whisper">Being seen is the point. The question is who is holding the camera.</p>
               <span class="door-arrow">Open &rarr;</span>
             </a>
             <a class="door" href="stories-slow-burn.html">
+              <span class="door-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12h30M17 52h30"/><path d="M20 12c0 9 12 15 12 20s-12 11-12 20"/><path d="M44 12c0 9-12 15-12 20s12 11 12 20"/><path d="M32 36c0 3.5 7.5 8 9 13H23c1.5-5 9-9.5 9-13z" fill="currentColor" stroke="none" opacity=".55"/><path d="M32 24.5c0 2-3 3.5-3 5.5h6c0-2-3-3.5-3-5.5z" fill="currentColor" stroke="none" opacity=".8"/></svg></span>
               <span class="door-count">Eight stories</span>
               <h3 class="door-name">Slow Burn</h3>
               <p class="door-whisper">Nothing happens for a very long time. Everything happens in that nothing.</p>
               <span class="door-arrow">Open &rarr;</span>
             </a>
             <a class="door" href="stories-masks-and-deception.html">
+              <span class="door-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 25c7-6 15-9 23-9s16 3 23 9c0 9-7 18-16 20-4 1-6-2-7-4-1 2-3 5-7 4C16 43 9 34 9 25z"/><path d="M17 27c3-3 8.5-2.5 10.5 1.5-2.5 3-8 3-10.5-1.5z" fill="currentColor" stroke="none" opacity=".75"/><path d="M47 27c-3-3-8.5-2.5-10.5 1.5 2.5 3 8 3 10.5-1.5z" fill="currentColor" stroke="none" opacity=".75"/></svg></span>
               <span class="door-count">Six stories</span>
               <h3 class="door-name">Masks &amp; Deception</h3>
               <p class="door-whisper">Two faces, one reflection. Somebody is lying, and enjoying it.</p>
@@ -1339,12 +1418,13 @@
       <div class="rise">
         <p class="eyebrow">Fresh ink</p>
         <h2 class="section-title">Touch one and it confesses</h2>
-        <p class="section-lede">Every cover keeps its hook, its appetites and its price one gesture away. Hover, and the story tells you what it is.</p>
+        <p class="section-lede">Every cover keeps its hook, its appetites and its price close. On a pointer, hover and the story tells you what it is. On a phone, the line sits under the cover.</p>
       </div>
       <div class="rise">
         <!-- BUILD:SHELF -->
         <div class="shelf">
-          <a class="card" href="black-book-2-the-game.html">
+          <div class="card">
+            <a href="black-book-2-the-game.html">
             <div class="card-frame">
               
               <img src="assets/images/covers/web/black-book-2-the-game.jpg" alt="The Game — book cover" width="800" height="1280" loading="lazy" decoding="async">
@@ -1357,9 +1437,13 @@
             <div class="card-base">
               <h3 class="card-title">The Game</h3>
               <p class="card-price">Erotic Psychological Thriller &middot; <b>$2.99</b></p>
+              <p class="card-touch">&ldquo;Secrets built on stolen knowledge always come due.&rdquo;</p>
             </div>
-          </a>
-          <a class="card" href="shadow-play.html">
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0HBFZCB5L" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0HBFZCB5L" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
+          <div class="card">
+            <a href="shadow-play.html">
             <div class="card-frame">
               
               <img src="assets/images/covers/web/shadow-play.jpg" alt="Shadow Play — book cover" width="800" height="1280" loading="lazy" decoding="async">
@@ -1372,9 +1456,13 @@
             <div class="card-base">
               <h3 class="card-title">Shadow Play</h3>
               <p class="card-price">Erotic Novella &middot; <b>$3.99</b></p>
+              <p class="card-touch">&ldquo;The most dangerous games are played in the dark.&rdquo;</p>
             </div>
-          </a>
-          <a class="card" href="the-guest.html">
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0HB13SHPQ" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0HB13SHPQ" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
+          <div class="card">
+            <a href="the-guest.html">
             <div class="card-frame">
               
               <img src="assets/images/covers/web/the-guest.jpg" alt="The Guest — book cover" width="800" height="1280" loading="lazy" decoding="async">
@@ -1387,9 +1475,13 @@
             <div class="card-base">
               <h3 class="card-title">The Guest</h3>
               <p class="card-price">Erotic Novella &middot; <b>$3.99</b></p>
+              <p class="card-touch">&ldquo;Is he asleep — or does he know exactly what he's doing?&rdquo;</p>
             </div>
-          </a>
-          <a class="card" href="the-monkey-game.html">
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0HB4WLQKF" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0HB4WLQKF" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
+          <div class="card">
+            <a href="the-monkey-game.html">
             <div class="card-frame">
               
               <img src="assets/images/covers/web/the-monkey-game.jpg" alt="The Monkey Game — book cover" width="800" height="1280" loading="lazy" decoding="async">
@@ -1402,9 +1494,13 @@
             <div class="card-base">
               <h3 class="card-title">The Monkey Game</h3>
               <p class="card-price">Erotic Thriller &middot; <b>$2.99</b></p>
+              <p class="card-touch">&ldquo;Monkey see, monkey do.&rdquo;</p>
             </div>
-          </a>
-          <a class="card" href="mad.html">
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0H9ZL99KL" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0H9ZL99KL" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
+          <div class="card">
+            <a href="mad.html">
             <div class="card-frame">
               
               <img src="assets/images/covers/web/mad.jpg" alt="MAD (Mutual Assured Destruction) — book cover" width="800" height="1280" loading="lazy" decoding="async">
@@ -1417,9 +1513,13 @@
             <div class="card-base">
               <h3 class="card-title">MAD</h3>
               <p class="card-price">Erotica &middot; <b>$2.99</b></p>
+              <p class="card-touch">&ldquo;Some victories come at a price. Some prices buy your silence forever.&rdquo;</p>
             </div>
-          </a>
-          <a class="card" href="the-fitting-room.html">
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0H9ZKH152" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0H9ZKH152" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
+          <div class="card">
+            <a href="the-fitting-room.html">
             <div class="card-frame">
               
               <img src="assets/images/covers/web/the-fitting-room.jpg" alt="The Fitting Room — book cover" width="800" height="1280" loading="lazy" decoding="async">
@@ -1432,9 +1532,13 @@
             <div class="card-base">
               <h3 class="card-title">The Fitting Room</h3>
               <p class="card-price">Erotica &middot; <b>$2.99</b></p>
+              <p class="card-touch">&ldquo;Ten seconds. Thousands of kroner. Everything changes.&rdquo;</p>
             </div>
-          </a>
-          <a class="card" href="my-first-brazilian.html">
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0HB121DJX" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0HB121DJX" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
+          <div class="card">
+            <a href="my-first-brazilian.html">
             <div class="card-frame">
               
               <img src="assets/images/covers/web/my-first-brazilian.jpg" alt="My First Brazilian — book cover" width="800" height="1280" loading="lazy" decoding="async">
@@ -1447,9 +1551,13 @@
             <div class="card-base">
               <h3 class="card-title">My First Brazilian</h3>
               <p class="card-price">Erotica &middot; <b>$2.99</b></p>
+              <p class="card-touch">&ldquo;Some doors, once opened, never close again.&rdquo;</p>
             </div>
-          </a>
-          <a class="card" href="black-book-1-the-wildcat.html">
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0H9YKCMB7" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0H9YKCMB7" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
+          <div class="card">
+            <a href="black-book-1-the-wildcat.html">
             <div class="card-frame">
               
               <img src="assets/images/covers/web/black-book-1-the-wildcat.jpg" alt="The Wildcat — book cover" width="800" height="1280" loading="lazy" decoding="async">
@@ -1462,11 +1570,15 @@
             <div class="card-base">
               <h3 class="card-title">The Wildcat</h3>
               <p class="card-price">Erotic Psychological Thriller &middot; <b>$0.99</b></p>
+              <p class="card-touch">&ldquo;The nice guy just learned the rules of the game.&rdquo;</p>
             </div>
-          </a>
-          <a class="card" href="the-bus-ride.html">
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0H9XTX6G3" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0H9XTX6G3" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
+          <div class="card">
+            <a href="the-bus-ride.html">
             <div class="card-frame">
-              <span class="card-badge">#1 Bestseller</span>
+              
               <img src="assets/images/covers/web/the-bus-ride.jpg" alt="The Bus Ride — book cover" width="800" height="1280" loading="lazy" decoding="async">
               <div class="card-veil">
                 <p class="card-hook">&ldquo;Some rides take you further than you planned.&rdquo;</p>
@@ -1477,9 +1589,13 @@
             <div class="card-base">
               <h3 class="card-title">The Bus Ride</h3>
               <p class="card-price">Erotic Short Story &middot; <b>$0.99</b></p>
+              <p class="card-touch">&ldquo;Some rides take you further than you planned.&rdquo;</p>
             </div>
-          </a>
-          <a class="card" href="the-river.html">
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0GQZ5YMSD" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0GQZ5YMSD" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
+          <div class="card">
+            <a href="the-river.html">
             <div class="card-frame">
               
               <img src="assets/images/covers/web/the-river.jpg" alt="The River — book cover" width="800" height="1280" loading="lazy" decoding="async">
@@ -1492,8 +1608,11 @@
             <div class="card-base">
               <h3 class="card-title">The River</h3>
               <p class="card-price">Erotic Tragedy &middot; <b>$3.99</b></p>
+              <p class="card-touch">&ldquo;The crossing takes eight minutes. The consequences take everything.&rdquo;</p>
             </div>
-          </a>
+            </a>
+            <p class="card-buy"><a href="https://www.amazon.com/dp/B0HCJ73XS1" target="_blank" rel="noopener">Buy on Amazon</a><a href="https://www.amazon.com/dp/B0HCJ73XS1" target="_blank" rel="noopener">Kindle Unlimited</a></p>
+          </div>
           <a class="card card-endcap" href="books.html">
             <div class="card-frame">
               <div>
@@ -1550,7 +1669,9 @@
           </ol>
 
           <p class="ladder-cta">
-            <a class="btn" href="black-book-1-the-wildcat.html">Begin with Book One &mdash; $0.99</a>
+            <a class="btn" href="https://www.amazon.com/dp/B0H9XTX6G3" target="_blank" rel="noopener">Buy Book One on Amazon &mdash; $0.99</a>
+            <a class="btn btn-quiet" href="black-book-1-the-wildcat.html">Book One details</a>
+            <a class="btn btn-quiet" href="https://www.amazon.com/dp/B0H9XTX6G3" target="_blank" rel="noopener">Read free with Kindle Unlimited</a>
           </p>
 
           <div class="ladder-more">
@@ -1636,37 +1757,9 @@
   </section>
 
   <!-- ===== ANMELDELSER ===== -->
-  <section id="reviews">
-    <div class="wrap">
-      <div class="rise">
-        <p class="eyebrow">From the shadows</p>
-        <h2 class="section-title">What Readers Say</h2>
-        <p class="section-lede">Four lines from Amazon readers who did not put it down.</p>
-      </div>
-      <div class="reviews-grid rise">
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-text">&ldquo;I finished it in one sitting. My hands were shaking by the end.&rdquo;</p>
-          <p class="review-source">Amazon Reader</p>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-text">&ldquo;Not your typical erotica. This is psychological, layered, and genuinely surprising.&rdquo;</p>
-          <p class="review-source">Amazon Reader</p>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-text">&ldquo;Gray writes desire the way it actually feels &mdash; messy, obsessive, and impossible to look away from.&rdquo;</p>
-          <p class="review-source">Amazon Reader</p>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-text">&ldquo;The dual perspective blew my mind. You think you know who&rsquo;s in control &mdash; then everything flips.&rdquo;</p>
-          <p class="review-source">Amazon Reader</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- BUILD:REVIEWS -->
+
+<!-- /BUILD:REVIEWS -->
 
   <hr class="rule">
 
@@ -1822,13 +1915,23 @@
 </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="wrap">
-      <img src="assets/images/Logo/SMG_logo_transparent.png" alt="SMG monogram" class="footer-logo" width="120" height="120" loading="lazy" decoding="async">
-      <p class="footer-name">Samuel M. Gray</p>
-      <p class="footer-copy">&copy; 2026 Samuel M. Gray. All rights reserved.</p>
-      <p class="footer-mature">This site contains mature content intended for readers 18 years and older.</p>
-    </div>
+                <footer class="footer">
+    <p class="footer-name">Samuel M. Gray</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="start-here.html">Start Here</a>
+      <a href="books.html">The Library</a>
+      <a href="the-black-book.html">The Black Book</a>
+      <a href="index.html#free">Read Free</a>
+      <a href="index.html#newsletter">Newsletter</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="footer-social"><a href="https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW" target="_blank" rel="noopener">Amazon author page</a>
+      · <a href="mailto:contact@samuelmgray.com">contact@samuelmgray.com</a></p>
+    <p class="footer-copy">&copy; 2026 Samuel M. Gray. All rights reserved.</p>
+    <p class="footer-mature">This site contains mature content intended for readers 18 years and older.</p>
   </footer>
 
   <!-- ===== JAVASCRIPT ===== -->
@@ -1951,5 +2054,13 @@
   </script>
   <!-- End MailerLite Universal -->
 
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
+      if (!a) return;
+      try { window.va('event', { name: 'amazon_outbound', data: { href: a.href } }); } catch (err) {}
+    });
+  </script>
 </body>
 </html>

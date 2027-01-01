@@ -412,7 +412,37 @@
       .age-gate-buttons { flex-direction: column; }
       .age-gate-buttons button { width: 100%; }
     }
+  
+    .footer-nav{display:flex; flex-wrap:wrap; justify-content:center; gap:.55rem 1.15rem; margin:0 0 1rem}
+    .footer-nav a{font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mid-gray, var(--smoke, #888))}
+    .footer-nav a:hover{color:var(--gold, #c9a961)}
+    .footer-social{font-size:.78rem; color:var(--mid-gray, var(--smoke, #888)); margin:0 0 .6rem}
+    .footer-social a{color:var(--gold, #c9a961)}
+    .ku-btn,.buy-btn-ku{display:inline-block; margin-left:.5rem; padding:.45rem 1.1rem; font-size:.72rem;
+      letter-spacing:.13em; text-transform:uppercase; border:1px solid var(--gold, #c9a961);
+      color:var(--gold, #c9a961); background:transparent}
+    .ku-btn:hover,.buy-btn-ku:hover{background:var(--gold, #c9a961); color:#0a0a0a}
+
   </style>
+  <meta property="og:site_name" content="Samuel M. Gray">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "The Beach",
+  "author": {
+    "@type": "Person",
+    "name": "Samuel M. Gray",
+    "url": "https://www.samuelmgray.com"
+  },
+  "url": "https://www.samuelmgray.com/the-beach.html",
+  "image": "https://www.samuelmgray.com/assets/images/covers/web/the-beach.jpg",
+  "description": "She asked him to rub sunscreen on her back. A slow-burn story about the unbearable space between wanting and touching.",
+  "bookFormat": "https://schema.org/EBook",
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+  </script>
 </head>
 <body>
 
@@ -430,17 +460,18 @@
   </div>
 
   <!-- ===== NAV ===== -->
-  <nav class="nav">
-    <a href="index.html" class="nav-logo"><img src="assets/images/Logo/SMG_logo_transparent.png" alt="S. M. Gray" class="nav-logo-img"></a>
+                <nav class="nav">
+    <a href="index.html" class="nav-logo"><img src="assets/images/Logo/SMG_logo_transparent.png" alt="Samuel M. Gray" class="nav-logo-img" width="120" height="120"></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="books.html">Works</a>
+      <a href="start-here.html">Start Here</a>
+      <a href="books.html" class="active">The Library</a>
+      <a href="index.html#series">Series</a>
+      <a href="index.html#free">Read Free</a>
       <a href="index.html#newsletter">Newsletter</a>
       <a href="index.html#contact">Contact</a>
     </div>
-    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
   </nav>
 
   <!-- ===== STORY HEADER ===== -->
@@ -718,8 +749,21 @@
   </div>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="footer">
+                <footer class="footer">
     <p class="footer-name">Samuel M. Gray</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="start-here.html">Start Here</a>
+      <a href="books.html">The Library</a>
+      <a href="the-black-book.html">The Black Book</a>
+      <a href="index.html#free">Read Free</a>
+      <a href="index.html#newsletter">Newsletter</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="footer-social"><a href="https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW" target="_blank" rel="noopener">Amazon author page</a>
+      · <a href="mailto:contact@samuelmgray.com">contact@samuelmgray.com</a></p>
     <p class="footer-copy">&copy; 2026 Samuel M. Gray. All rights reserved.</p>
     <p class="footer-mature">This site contains mature content intended for readers 18 years and older.</p>
   </footer>
@@ -747,5 +791,13 @@
   <!-- Vercel Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
 
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
+      if (!a) return;
+      try { window.va('event', { name: 'amazon_outbound', data: { href: a.href } }); } catch (err) {}
+    });
+  </script>
 </body>
 </html>
