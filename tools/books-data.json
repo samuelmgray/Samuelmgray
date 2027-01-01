@@ -4,8 +4,8 @@
     "amazonAuthor": "https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW",
     "amazonQuery": "",
     "amazonQueryComment": "Optional query string appended to every Amazon URL later, for example tag=yourtag-20 or a UTM-like parameter. Leave empty until a tracking parameter is chosen. Do not add an Amazon Associates tag until the owner decides.",
-    "showReaderQuotes": true,
-    "readerQuotesComment": "Owner confirmed these homepage quotes on 2 Jan 2027. Keep true to show them; set false to hide the reviews section without deleting the copy.",
+    "showReaderQuotes": false,
+    "readerQuotesComment": "Hide the homepage Amazon Reader quotes until they are verified. Set true and rebuild to show them again.",
     "contactEmail": "contact@samuelmgray.com",
     "kuNote": "Owner confirmed on 2 Jan 2027 that every Amazon title is in Kindle Unlimited. Titles were submitted June–September 2026; KDP Select enrollment can lapse later in 2027. Set kindleUnlimited to false on a book and rebuild to remove its KU button.",
     "kindleUnlimited": true
@@ -348,8 +348,10 @@
       "releaseOrder": 9,
       "new": true,
       "kindleUnlimited": true,
-      "excerptNote": "Opening excerpt on the book page was written for the site on 2 Jan 2027 because no manuscript excerpt was in the repo. Replace with the published first pages if they differ.",
-      "excerptNote": "Opening excerpt on the book page was written for the site on 2 Jan 2027 because no manuscript excerpt was in the repo. Replace with the published first pages if they differ."
+      "excerptNote": "Verbatim opening from the English manuscript, chapter 1. Stops before the passage becomes explicit.",
+      "excerpt": [
+        "The main auditorium in the science building was a steep bowl of gray concrete and dark wood, but to me it was an amphitheater where the center of the universe played itself out every Tuesday and Friday between ten and twelve. A few rows ahead of me sat Kristina. She wasn’t just pretty; she was a physical impossibility, a luminous anomaly in a sea of tired students in hoodies."
+      ]
     },
     {
       "slug": "the-night-swim",

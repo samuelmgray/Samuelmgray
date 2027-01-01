@@ -304,6 +304,52 @@ def buy_buttons_for(book, query):
     return "\n          ".join(bits)
 
 
+def render_excerpt(html, book, query):
+    """Replace or insert the opening excerpt from catalogue data."""
+    paras = "\n".join(f"      <p>{_escape_excerpt(p)}</p>" for p in book["excerpt"])
+    url = amazon_url(book.get("asin"), query) if book.get("asin") else None
+    end_cta = (
+        f'<a href="{url}" class="story-end-cta" target="_blank" rel="noopener">Continue Reading on Amazon &rarr;</a>'
+        if url else ""
+    )
+    block = f'''  <!-- ===== TEASER ===== -->
+  <div class="teaser-section">
+    <h2 class="teaser-heading">Read the Opening</h2>
+    <p class="teaser-note">A short excerpt from the beginning of the story.</p>
+    <div class="teaser-body story-body">
+{paras}
+    </div>
+    <div class="teaser-fade"></div>
+    <div class="story-end">
+      <p>The story is just getting started.</p>
+      {end_cta}
+      <a href="books.html" class="back-link">&larr; Explore All Works</a>
+    </div>
+  </div>'''
+    if 'class="teaser-section"' in html:
+        html = re.sub(
+            r"(?:  <!-- ===== TEASER ===== -->\s*)?<div class=\"teaser-section\">.*?(?=\n  <!-- ===== RECOMMENDATIONS ===== -->|\n  <div class=\"book-recs\">)",
+            block + "\n\n",
+            html,
+            count=1,
+            flags=re.DOTALL,
+        )
+    elif '<div class="story-end">' in html:
+        html = re.sub(
+            r"  <div class=\"story-end\">.*?</div>\s*(?=<!-- ===== RECOMMENDATIONS ===== -->|<div class=\"book-recs\">)",
+            block + "\n\n  ",
+            html,
+            count=1,
+            flags=re.DOTALL,
+        )
+    return html
+
+
+def _escape_excerpt(text):
+    return (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace("'", "&#8217;").replace("’", "&#8217;"))
+
+
 def patch_book_page(html, book, query, amazon_author):
     html = rewrite_amazon_links(html, query)
     html = update_person_sameas(html, amazon_author)
@@ -381,6 +427,9 @@ def patch_book_page(html, book, query, amazon_author):
             + "\n  </script>\n</head>",
             1,
         )
+
+    if book.get("excerpt"):
+        html = render_excerpt(html, book, query)
 
     page = f"{book['slug']}.html"
     title_m = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
