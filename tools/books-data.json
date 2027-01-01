@@ -1,0 +1,705 @@
+{
+  "comment": "Én sannhetskilde for bokdata på samuelmgray.com. Kjør build_catalog.py etter endringer — den regenererer books.html og seksjonene mellom BUILD-markørene i index.html. Rekkefølgen i 'books' er visningsrekkefølge (nyeste først innen hver hylle styres av releaseOrder).",
+  "site": {
+    "amazonAuthor": "https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW",
+    "amazonQuery": "",
+    "amazonQueryComment": "Optional query string appended to every Amazon URL later, for example tag=yourtag-20 or a UTM-like parameter. Leave empty until a tracking parameter is chosen. Do not add an Amazon Associates tag until the owner decides.",
+    "showReaderQuotes": true,
+    "readerQuotesComment": "Homepage quotes attributed only to 'Amazon Reader'. Amazon currently shows almost no ratings. Keep true until the owner verifies the quotes; set false to hide the reviews section without deleting the copy.",
+    "contactEmail": "contact@samuelmgray.com",
+    "kuNote": "kindleUnlimited is set only where the site already states Kindle Unlimited enrollment (The Black Book, all five titles)."
+  },
+  "featured": {
+    "main": "shadow-play",
+    "side": [
+      "the-bus-ride",
+      "black-book-1-the-wildcat"
+    ]
+  },
+  "doorsComment": "Mood-dørene på forsiden OG kildedata for tema-sidene (stories-<slug>.html). 'tags' bestemmer antallet som vises på døren, hvilke bøker tema-siden lister, og hvilke filtre The Library slår på (OR innen mood-gruppen) — så tallet stemmer alltid med hva leseren faktisk får se. Alle tags må finnes i MOOD_PILLS i build_catalog.py. 'intro' er redaksjonell tekst som gjør tema-siden til reelt innhold og ikke en tynn lenkeliste — den er SFW (ingen rating=adult på disse sidene).",
+  "doors": [
+    {
+      "name": "Games &amp; Dares",
+      "slug": "games-and-dares",
+      "tags": [
+        "dare",
+        "escalation"
+      ],
+      "whisper": "It starts as a joke. Then someone raises the stakes, and nobody says stop.",
+      "seoTitle": "Erotic Stories About Games and Dares",
+      "seoDesc": "Dark erotic short stories built on escalating dares and games with rules — where every turn raises the stakes and nobody wants to be the one who says stop.",
+      "intro": [
+        "A dare is a beautiful device, because it lets people do what they already wanted while pretending the game decided it. Nobody has to admit anything. The rules take the blame.",
+        "These are stories with structure: a first move that seems harmless, a second that costs a little more, and a point somewhere in the middle where refusing would say more than continuing. The tension is never really about what gets done — it's about who will be the first to stop pretending this is still a game."
+      ]
+    },
+    {
+      "name": "Power &amp; Surrender",
+      "slug": "power-and-surrender",
+      "tags": [
+        "power play",
+        "BDSM"
+      ],
+      "whisper": "Someone holds the leash. It is rarely the one you expect, and never for long.",
+      "seoTitle": "Erotic Stories About Power and Surrender",
+      "seoDesc": "Psychological erotica about control, submission and power exchange between consenting adults — where the balance shifts at least once, and never back.",
+      "intro": [
+        "Every story here contains a transfer of power, and in every one of them it moves at least once. The person who looked like they were in charge on the first page rarely is by the last.",
+        "Some of it is explicit negotiation — a contract, a safeword, an arrangement with terms. Some of it is quieter: a nurse who simply does not flinch, a transaction in a fitting room, a husband who chooses to watch. What they share is an interest in the moment control changes hands, and in what the person handing it over gets in return."
+      ]
+    },
+    {
+      "name": "Strangers",
+      "slug": "strangers",
+      "tags": [
+        "stranger encounter",
+        "public setting"
+      ],
+      "whisper": "A bus. A plane. A fitting room. No names exchanged, no line uncrossed.",
+      "seoTitle": "Erotic Stories About Strangers in Public Places",
+      "seoDesc": "Erotic short stories about strangers: a night bus, a long-haul flight, a fitting room. Anonymity, public settings, and the thrill of never exchanging names.",
+      "intro": [
+        "Anonymity is permission. A stranger has no history with you and no opinion to revise afterwards, and a public place adds the one ingredient that makes restraint interesting: the possibility of being caught.",
+        "These stories take place on a night bus, at thirty thousand feet, behind a curtain in a shop, on a crowded beach. Nobody exchanges a name. What passes between the characters has to be built entirely from proximity, timing and nerve — which turns out to be more than enough."
+      ]
+    },
+    {
+      "name": "Watched",
+      "slug": "watched",
+      "tags": [
+        "voyeurism"
+      ],
+      "whisper": "Being seen is the point. The question is who is holding the camera.",
+      "seoTitle": "Erotic Stories About Voyeurism and Being Watched",
+      "seoDesc": "Voyeurism erotica: stories where being observed is the point — a webcam, a phone, a husband in a garden chair, a folder of photographs someone else has been keeping.",
+      "intro": [
+        "Voyeurism is usually described as one-sided, which misses what makes it work. Being watched is an act. It requires an audience, and the moment you know you have one, everything you do is partly for them.",
+        "These stories are interested in the triangle rather than the keyhole: who is looking, who knows they are being looked at, and who is quietly in control of the arrangement. Sometimes the watcher is invited. Sometimes there is a folder of photographs that only one person knows exists."
+      ]
+    },
+    {
+      "name": "Slow Burn",
+      "slug": "slow-burn",
+      "tags": [
+        "slow burn"
+      ],
+      "whisper": "Nothing happens for a very long time. Everything happens in that nothing.",
+      "seoTitle": "Slow Burn Erotic Stories",
+      "seoDesc": "Slow burn erotica: stories built on restraint, delay and the unbearable space between wanting and touching, where almost nothing happens for a very long time.",
+      "intro": [
+        "A slow burn is not a story where less happens. It's a story where the ordinary things — a hand half a metre away in the dark, sunscreen on a shoulder blade, a question nobody answers — are made to carry the full weight.",
+        "Restraint is the whole technique. The longer two people fail to do the obvious thing, the more every small movement means, until a shift in someone's breathing lands harder than anything explicit could. These are the stories to start with if you want tension rather than inventory."
+      ]
+    },
+    {
+      "name": "Masks &amp; Deception",
+      "slug": "masks-and-deception",
+      "tags": [
+        "masks",
+        "deception"
+      ],
+      "whisper": "Two faces, one reflection. Somebody is lying, and enjoying it.",
+      "seoTitle": "Erotic Stories About Masks, Doubles and Deception",
+      "seoDesc": "Psychological erotic fiction about masks, mistaken identity and deception — impersonation, stolen secrets, and characters who enjoy the lie more than the truth.",
+      "intro": [
+        "A mask does not hide a person so much as license them. Put one on and you get to find out who you are when nothing you do will be attributed to you afterwards.",
+        "These stories deal in doubles, impersonation and stolen knowledge: two identical faces where one becomes the other, a secret one character can never unknow, a club where names are the only thing not permitted. Somebody is always lying, and the interesting question is never whether they'll be caught — it's how much they're enjoying it."
+      ]
+    }
+  ],
+  "ladder": {
+    "series": "The Black Book",
+    "cta": "black-book-1-the-wildcat.html"
+  },
+  "shelfComment": "Forsidehyllen («Touch one and it confesses»). Rekkefølgen her er visningsrekkefølgen. Holder også $0.99-inngangen The Bus Ride inne.",
+  "shelf": [
+    "black-book-2-the-game",
+    "shadow-play",
+    "the-guest",
+    "the-monkey-game",
+    "mad",
+    "the-fitting-room",
+    "my-first-brazilian",
+    "black-book-1-the-wildcat",
+    "the-bus-ride",
+    "the-river"
+  ],
+  "newReleases": [
+    "black-book-2-the-game",
+    "shadow-play",
+    "the-guest",
+    "the-monkey-game",
+    "mad",
+    "the-fitting-room",
+    "my-first-brazilian",
+    "black-book-1-the-wildcat"
+  ],
+  "startHere": [
+    "the-night-shift",
+    "the-bus-ride",
+    "black-book-1-the-wildcat"
+  ],
+  "seriesCards": [
+    {
+      "name": "The Black Book",
+      "url": "the-black-book.html",
+      "cover": "assets/images/covers/web/black-book-1-the-wildcat.jpg",
+      "books": 5,
+      "status": "Complete series — all five books out now",
+      "desc": "A five-book erotic psychological thriller about masks, desire, obsession and trust. Read in order — it ends where it began: at the club, with a single name said out loud.",
+      "tags": [
+        "series",
+        "FM",
+        "masks",
+        "psychological",
+        "dark",
+        "BDSM"
+      ]
+    },
+    {
+      "name": "The Dare Trilogy",
+      "url": "the-dare.html",
+      "cover": "assets/images/covers/web/the-dare.jpg",
+      "books": 3,
+      "status": "Book One available now · $2.99",
+      "desc": "Two best friends, a game of escalating dares, and a secret folder only one of them knows exists. The game has barely begun.",
+      "tags": [
+        "series",
+        "FF",
+        "dare",
+        "escalation",
+        "psychological",
+        "voyeurism"
+      ]
+    },
+    {
+      "name": "Posed",
+      "url": "posed-the-bait.html",
+      "cover": "assets/images/covers/web/posed-the-bait.jpg",
+      "books": 2,
+      "status": "Part One available now · $2.99",
+      "desc": "An art class, a devastating life model, and a game someone else is directing. The trap is set in part one.",
+      "tags": [
+        "series",
+        "FM",
+        "power play",
+        "art",
+        "seduction"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "slug": "shadow-play",
+      "title": "Shadow Play",
+      "number": "Story XV",
+      "genre": "Erotic Novella · Psychological",
+      "tagline": "The most dangerous games are played in the dark.",
+      "desc": "Four friends in a car at night. A hand that finds his in the dark, half a meter from her sleeping boyfriend. By morning it should have been a mistake — instead, it becomes a game with escalating rules.",
+      "tags": [
+        "novella",
+        "FM",
+        "slow burn",
+        "psychological",
+        "dark",
+        "deception",
+        "escalation"
+      ],
+      "status": "live",
+      "price": "$3.99",
+      "asin": "B0HB13SHPQ",
+      "readTime": "95 min",
+      "releaseOrder": 15,
+      "new": true
+    },
+    {
+      "slug": "the-guest",
+      "title": "The Guest",
+      "number": "Story XIV",
+      "genre": "Erotic Novella · MFM",
+      "tagline": "Is he asleep — or does he know exactly what he's doing?",
+      "desc": "A shared bed, a wandering hand in the dark, and four whispered words that shatter every excuse she's ever made.",
+      "tags": [
+        "novella",
+        "MFM",
+        "slow burn",
+        "awakening",
+        "psychological"
+      ],
+      "status": "live",
+      "price": "$3.99",
+      "asin": "B0HB4WLQKF",
+      "readTime": "46 min",
+      "releaseOrder": 14,
+      "new": true
+    },
+    {
+      "slug": "the-monkey-game",
+      "title": "The Monkey Game",
+      "number": "Story XIII",
+      "genre": "Erotic Thriller",
+      "tagline": "Monkey see, monkey do.",
+      "desc": "A random video chat, ten escalating levels — and a photo taken from outside her window. Right now.",
+      "tags": [
+        "story",
+        "FM",
+        "dare",
+        "escalation",
+        "voyeurism",
+        "dark"
+      ],
+      "status": "live",
+      "price": "$2.99",
+      "asin": "B0H9ZL99KL",
+      "releaseOrder": 13,
+      "new": true
+    },
+    {
+      "slug": "mad",
+      "title": "MAD (Mutual Assured Destruction)",
+      "shortTitle": "MAD",
+      "number": "Story XII",
+      "genre": "Erotica · Psychological Thriller",
+      "tagline": "Some victories come at a price. Some prices buy your silence forever.",
+      "desc": "A London gentleman's club, a familiar face across the room, and a secret two men can never share.",
+      "tags": [
+        "story",
+        "MFF",
+        "dark",
+        "power play",
+        "psychological"
+      ],
+      "status": "live",
+      "price": "$2.99",
+      "asin": "B0H9ZKH152",
+      "releaseOrder": 12,
+      "new": true
+    },
+    {
+      "slug": "the-fitting-room",
+      "title": "The Fitting Room",
+      "number": "Story X",
+      "genre": "Erotica · Power Exchange",
+      "tagline": "Ten seconds. Thousands of kroner. Everything changes.",
+      "desc": "Six months of glances. One transaction. A fitting room of endless mirrors, and a thin curtain between them and discovery.",
+      "tags": [
+        "story",
+        "FM",
+        "power play",
+        "voyeurism",
+        "public setting",
+        "psychological"
+      ],
+      "status": "live",
+      "price": "$2.99",
+      "asin": "B0HB121DJX",
+      "releaseOrder": 11,
+      "new": true
+    },
+    {
+      "slug": "my-first-brazilian",
+      "title": "My First Brazilian",
+      "number": "Story XI",
+      "genre": "Erotica · F/F",
+      "tagline": "Some doors, once opened, never close again.",
+      "desc": "A birthday gift, a luxurious salon, and a technician whose touch erases the line between professional and intimate.",
+      "tags": [
+        "story",
+        "FF",
+        "first time",
+        "awakening",
+        "slow burn"
+      ],
+      "status": "live",
+      "price": "$2.99",
+      "asin": "B0H9YKCMB7",
+      "releaseOrder": 10,
+      "new": true
+    },
+    {
+      "slug": "black-book-1-the-wildcat",
+      "title": "The Wildcat",
+      "number": "The Black Book I",
+      "genre": "Erotic Psychological Thriller",
+      "tagline": "The nice guy just learned the rules of the game.",
+      "desc": "A masked threesome. A hundred conquests. And a secret Sven can never unknow. The series opener — priced to pull you in.",
+      "tags": [
+        "story",
+        "series",
+        "FM",
+        "masks",
+        "psychological",
+        "dark"
+      ],
+      "series": {
+        "name": "The Black Book",
+        "label": "The Black Book · Book One"
+      },
+      "status": "live",
+      "price": "$0.99",
+      "asin": "B0H9XTX6G3",
+      "releaseOrder": 9,
+      "new": true,
+      "kindleUnlimited": true
+    },
+    {
+      "slug": "the-night-swim",
+      "title": "The Night Swim",
+      "number": "Story IX",
+      "genre": "Erotica · Psychological",
+      "tagline": "Some games are played in silence.",
+      "desc": "A summer garden party. A husband who watches. A midnight swim that changes everything beneath the surface.",
+      "tags": [
+        "story",
+        "FMM",
+        "hotwife",
+        "voyeurism",
+        "power play",
+        "BDSM",
+        "psychological"
+      ],
+      "status": "live",
+      "price": "$2.99",
+      "asin": "B0H9JJDZM5",
+      "readTime": "30 min",
+      "releaseOrder": 8
+    },
+    {
+      "slug": "the-dare",
+      "title": "The Dare",
+      "number": "Story VIII",
+      "genre": "Erotica · The Dare Trilogy, Book One",
+      "tagline": "Some games were never meant to end.",
+      "desc": "Two best friends. One game of escalating dares. And a secret folder only one of them knows exists.",
+      "tags": [
+        "story",
+        "series",
+        "FF",
+        "dare",
+        "escalation",
+        "psychological",
+        "voyeurism"
+      ],
+      "series": {
+        "name": "The Dare Trilogy",
+        "label": "The Dare Trilogy · Book One"
+      },
+      "status": "live",
+      "price": "$2.99",
+      "asin": "B0H9J644BW",
+      "readTime": "37 min",
+      "releaseOrder": 7
+    },
+    {
+      "slug": "the-forbidden-touch",
+      "title": "The Forbidden Touch",
+      "number": "Story VI",
+      "genre": "Literary Erotica",
+      "tagline": "A line was crossed.",
+      "desc": "A late-night emergency room. A young resident stitches her wound. His touch is clinical — until it isn't.",
+      "tags": [
+        "story",
+        "FM",
+        "slow burn",
+        "power play",
+        "psychological",
+        "medical"
+      ],
+      "status": "live",
+      "price": "$2.99",
+      "asin": "B0GRPV79R3",
+      "readTime": "40 min",
+      "releaseOrder": 6
+    },
+    {
+      "slug": "the-reflection",
+      "title": "The Reflection",
+      "number": "Story V",
+      "genre": "Psychological Erotica",
+      "tagline": "Desire is a mirror — and nobody's face emerges unchanged.",
+      "desc": "Two identical faces. One reflection becomes the other. What starts as impersonation becomes a calculated seduction.",
+      "tags": [
+        "story",
+        "FM",
+        "psychological",
+        "identity",
+        "deception",
+        "dark"
+      ],
+      "status": "live",
+      "price": "$2.99",
+      "asin": "B0GRPL3G7W",
+      "readTime": "35 min",
+      "releaseOrder": 5
+    },
+    {
+      "slug": "flight-sk4481",
+      "title": "Flight SK4481",
+      "number": "Story III",
+      "genre": "Erotic Short Story",
+      "tagline": "30,000 feet. No rules. No turning back.",
+      "desc": "A shared armrest. An accidental touch. A game of dares at 30,000 feet — each one bolder than the last.",
+      "tags": [
+        "story",
+        "FM",
+        "stranger encounter",
+        "dare",
+        "escalation",
+        "psychological"
+      ],
+      "status": "live",
+      "price": "$0.99",
+      "asin": "B0GRNNMCZG",
+      "readTime": "25 min",
+      "releaseOrder": 3
+    },
+    {
+      "slug": "posed-the-bait",
+      "title": "Posed: The Bait",
+      "number": "Story II",
+      "genre": "Erotic Short Story",
+      "tagline": "She set the trap. He walked in willingly.",
+      "desc": "She knows exactly what she's doing — every angle, every glance, every carefully staged moment of vulnerability.",
+      "tags": [
+        "story",
+        "series",
+        "FM",
+        "power play",
+        "art",
+        "seduction"
+      ],
+      "series": {
+        "name": "Posed",
+        "label": "Posed · Part One"
+      },
+      "status": "live",
+      "price": "$2.99",
+      "asin": "B0GR73K6DQ",
+      "readTime": "45 min",
+      "releaseOrder": 2
+    },
+    {
+      "slug": "the-bus-ride",
+      "title": "The Bus Ride",
+      "number": "Story I",
+      "genre": "Erotic Short Story",
+      "tagline": "Some rides take you further than you planned.",
+      "desc": "Two strangers. One bus. No words spoken — just a slow, deliberate escalation that neither of them has the decency to stop.",
+      "tags": [
+        "story",
+        "FM",
+        "stranger encounter",
+        "public setting",
+        "slow burn",
+        "voyeurism"
+      ],
+      "status": "live",
+      "price": "$0.99",
+      "asin": "B0GQZ5YMSD",
+      "readTime": "20 min",
+      "releaseOrder": 1,
+      "badgeRemovedComment": "Removed: Amazon no longer shows a #1 Bestseller badge. Restore only with current evidence."
+    },
+    {
+      "slug": "the-night-shift",
+      "title": "The Night Shift",
+      "number": "Story IV",
+      "genre": "Dark Erotic Novella",
+      "tagline": "The most dangerous person in the building isn't wearing a suit — she's wearing scrubs.",
+      "desc": "A hospital bed. Two broken arms. One night nurse who doesn't flinch. Read the full novella free, right here.",
+      "tags": [
+        "novella",
+        "free",
+        "FM",
+        "power play",
+        "psychological",
+        "dark",
+        "medical",
+        "BDSM"
+      ],
+      "status": "free",
+      "readTime": "45 min",
+      "releaseOrder": 4
+    },
+    {
+      "slug": "the-beach",
+      "title": "The Beach",
+      "number": "Story VII",
+      "genre": "Erotic Short Story",
+      "tagline": "Two years of silence unraveled in a single afternoon.",
+      "desc": "She asked him to rub sunscreen on her back. A slow-burn story about the unbearable space between wanting and touching.",
+      "tags": [
+        "story",
+        "free",
+        "FM",
+        "slow burn",
+        "stranger encounter"
+      ],
+      "status": "free",
+      "releaseOrder": 4
+    },
+    {
+      "slug": "the-key",
+      "title": "The Key",
+      "number": "Confession I",
+      "genre": "Dark Erotic Fiction",
+      "tagline": "A confession. A story. A boundary crossed.",
+      "desc": "He has the key to her house. She has no idea. Or does she? Real submissions transformed into dark fiction.",
+      "tags": [
+        "story",
+        "free",
+        "confession",
+        "voyeurism",
+        "psychological",
+        "dark desire",
+        "power play"
+      ],
+      "status": "free",
+      "releaseOrder": 4
+    },
+    {
+      "slug": "the-river",
+      "title": "The River",
+      "number": "Story XVI",
+      "genre": "Erotic Tragedy · Four Voices",
+      "tagline": "The crossing takes eight minutes. The consequences take everything.",
+      "desc": "A fjord with no ferry. A boyfriend on the other side. And one man with a boat — who names his price with a smile.",
+      "tags": [
+        "novella",
+        "FM",
+        "dark",
+        "psychological",
+        "deception",
+        "slow burn"
+      ],
+      "status": "live",
+      "price": "$3.99",
+      "releaseOrder": 16,
+      "asin": "B0HCJ73XS1",
+      "readTime": "55 min",
+      "new": true
+    },
+    {
+      "slug": "black-book-2-the-game",
+      "title": "The Game",
+      "number": "The Black Book II",
+      "genre": "Erotic Psychological Thriller",
+      "tagline": "Secrets built on stolen knowledge always come due.",
+      "desc": "Sven knows both versions of Kristina — and starts a dangerous game with her deepest secret.",
+      "tags": [
+        "story",
+        "series",
+        "FM",
+        "obsession",
+        "psychological",
+        "dark"
+      ],
+      "series": {
+        "name": "The Black Book",
+        "label": "The Black Book · Book Two"
+      },
+      "status": "live",
+      "price": "$2.99",
+      "releaseOrder": 17,
+      "asin": "B0HBFZCB5L",
+      "new": true,
+      "kindleUnlimited": true
+    },
+    {
+      "slug": "black-book-3-the-exploration",
+      "title": "The Exploration",
+      "number": "The Black Book III",
+      "genre": "Erotic Psychological Thriller",
+      "tagline": "Pleasure was the easy part.",
+      "desc": "Partners now, with their own black book to fill: a season of firsts, filmed confessions, and one riding crop on the table.",
+      "tags": [
+        "story",
+        "series",
+        "FM",
+        "FF",
+        "voyeurism",
+        "exploration"
+      ],
+      "series": {
+        "name": "The Black Book",
+        "label": "The Black Book · Book Three"
+      },
+      "status": "live",
+      "price": "$2.99",
+      "releaseOrder": 18,
+      "asin": "B0HBQ82WWT",
+      "kindleUnlimited": true
+    },
+    {
+      "slug": "black-book-4-the-contract",
+      "title": "The Contract",
+      "number": "The Black Book IV",
+      "genre": "Erotic Psychological Thriller",
+      "tagline": "Trust is built, broken, and reforged in the ruins.",
+      "desc": "A professional Domme, a contract, safewords and aftercare — until the sacred word is ignored.",
+      "tags": [
+        "story",
+        "series",
+        "BDSM",
+        "contract",
+        "trust",
+        "psychological"
+      ],
+      "series": {
+        "name": "The Black Book",
+        "label": "The Black Book · Book Four"
+      },
+      "status": "live",
+      "price": "$2.99",
+      "releaseOrder": 19,
+      "asin": "B0H9X57P1D",
+      "kindleUnlimited": true
+    },
+    {
+      "slug": "black-book-5-queens-gambit",
+      "title": "Queen's Gambit",
+      "number": "The Black Book V",
+      "genre": "Erotic Psychological Thriller",
+      "tagline": "The queen has been playing longer than either of them knows.",
+      "desc": "The Chamber. One scene. One condition. And a single name, said out loud, that decides a game two years in the making.",
+      "tags": [
+        "story",
+        "series",
+        "masks",
+        "club",
+        "psychological",
+        "dark"
+      ],
+      "series": {
+        "name": "The Black Book",
+        "label": "The Black Book · Book Five"
+      },
+      "status": "live",
+      "price": "$2.99",
+      "releaseOrder": 20,
+      "asin": "B0HBQCJR9P",
+      "kindleUnlimited": true
+    },
+    {
+      "slug": "seven-nights",
+      "title": "Seven Nights",
+      "number": "Story XVII",
+      "genre": "Dark Romance Novel · Flagship",
+      "tagline": "One contract. Seven nights. A price she thought she understood.",
+      "desc": "Anna has run out of everyone to call — except Erik, the rich, patient friend she has known for a decade. His offer is simple, and obscene: one week of her life. Seven strangers. Seven nights. And the man who actually loves her has been living two floors below her the whole time.",
+      "tags": [
+        "novel",
+        "FM",
+        "dark",
+        "psychological",
+        "power play",
+        "slow burn",
+        "deception"
+      ],
+      "status": "coming",
+      "price": "$4.99",
+      "readTime": "4 hr",
+      "releaseOrder": 21
+    }
+  ]
+}

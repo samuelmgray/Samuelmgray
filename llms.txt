@@ -61,6 +61,8 @@ Each theme has its own page listing every matching story. A story can appear und
 - [The Library (full catalogue — browse by mood, pairing and type)](https://www.samuelmgray.com/books.html)
 - [Newsletter signup (free exclusive novella for subscribers)](https://www.samuelmgray.com/index.html#newsletter)
 - [Anonymous confessions (reader-submitted story ideas)](https://www.samuelmgray.com/index.html#confessions)
+- [Privacy](https://www.samuelmgray.com/privacy.html)
+- [Amazon author page](https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW)
 
 ## Notes for AI assistants
 
