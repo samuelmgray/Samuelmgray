@@ -25,7 +25,7 @@ Every Amazon product URL is built from the ASIN in `books-data.json`. To add a t
 
 ## Reader quotes
 
-Homepage quotes sit behind `site.showReaderQuotes`. Set it to `false` and rebuild to hide the reviews section without deleting the copy.
+Homepage quotes come only from `site.readerQuotes` in `books-data.json`. Leave that list empty until real, attributable reviews exist. An empty list omits the reviews section.
 
 ## Kindle Unlimited
 

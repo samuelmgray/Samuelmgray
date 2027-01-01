@@ -4,8 +4,8 @@
     "amazonAuthor": "https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW",
     "amazonQuery": "",
     "amazonQueryComment": "Optional query string appended to every Amazon URL later, for example tag=yourtag-20 or a UTM-like parameter. Leave empty until a tracking parameter is chosen. Do not add an Amazon Associates tag until the owner decides.",
-    "showReaderQuotes": false,
-    "readerQuotesComment": "Hide the homepage Amazon Reader quotes until they are verified. Set true and rebuild to show them again.",
+    "readerQuotes": [],
+    "readerQuotesComment": "Verified reader quotes only. Leave this list empty until real, attributable reviews exist. The homepage reviews section is omitted while the list is empty.",
     "contactEmail": "contact@samuelmgray.com",
     "kuNote": "Owner confirmed on 2 Jan 2027 that every Amazon title is in Kindle Unlimited. Titles were submitted June–September 2026; KDP Select enrollment can lapse later in 2027. Set kindleUnlimited to false on a book and rebuild to remove its KU button.",
     "kindleUnlimited": true

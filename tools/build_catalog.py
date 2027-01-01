@@ -1068,30 +1068,32 @@ def build_library_schema(data):
 
 
 def build_reviews(data):
-    """Homepage quotes. Kept behind site.showReaderQuotes so the owner can hide
-    them without deleting the copy. Do not invent replacement reviews."""
-    site = data.get("site", {})
-    if not site.get("showReaderQuotes", True):
+    """Homepage quotes. Renders only verified entries from site.readerQuotes.
+    An empty list omits the section. Do not invent replacement reviews."""
+    quotes = data.get("site", {}).get("readerQuotes") or []
+    if not quotes:
         return ""
-    quotes = site.get("readerQuotes") or [
-        "I finished it in one sitting. My hands were shaking by the end.",
-        "Not your typical erotica. This is psychological, layered, and genuinely surprising.",
-        "Gray writes desire the way it actually feels — messy, obsessive, and impossible to look away from.",
-        "The dual perspective blew my mind. You think you know who’s in control — then everything flips.",
-    ]
     cards = []
-    for q in quotes:
+    for item in quotes:
+        if isinstance(item, dict):
+            text = item.get("text", "")
+            source = item.get("source", "")
+        else:
+            text, source = str(item), ""
+        if not text:
+            continue
+        source_html = f'<p class="review-source">{esc(source)}</p>' if source else ""
         cards.append(f'''        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-text">&ldquo;{esc(q)}&rdquo;</p>
-          <p class="review-source">Amazon Reader</p>
+          <p class="review-text">&ldquo;{esc(text)}&rdquo;</p>
+          {source_html}
         </div>''')
+    if not cards:
+        return ""
     return f'''  <section id="reviews">
     <div class="wrap">
       <div class="rise">
         <p class="eyebrow">From the shadows</p>
         <h2 class="section-title">What Readers Say</h2>
-        <p class="section-lede">Four lines attributed to Amazon readers. The site owner should verify these quotes against current Amazon reviews before treating them as confirmed.</p>
       </div>
       <div class="reviews-grid rise">
 {chr(10).join(cards)}
