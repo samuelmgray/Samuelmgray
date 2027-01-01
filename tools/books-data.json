@@ -5,9 +5,10 @@
     "amazonQuery": "",
     "amazonQueryComment": "Optional query string appended to every Amazon URL later, for example tag=yourtag-20 or a UTM-like parameter. Leave empty until a tracking parameter is chosen. Do not add an Amazon Associates tag until the owner decides.",
     "showReaderQuotes": true,
-    "readerQuotesComment": "Homepage quotes attributed only to 'Amazon Reader'. Amazon currently shows almost no ratings. Keep true until the owner verifies the quotes; set false to hide the reviews section without deleting the copy.",
+    "readerQuotesComment": "Owner confirmed these homepage quotes on 2 Jan 2027. Keep true to show them; set false to hide the reviews section without deleting the copy.",
     "contactEmail": "contact@samuelmgray.com",
-    "kuNote": "kindleUnlimited is set only where the site already states Kindle Unlimited enrollment (The Black Book, all five titles)."
+    "kuNote": "Owner confirmed on 2 Jan 2027 that every Amazon title is in Kindle Unlimited. Titles were submitted June–September 2026; KDP Select enrollment can lapse later in 2027. Set kindleUnlimited to false on a book and rebuild to remove its KU button.",
+    "kindleUnlimited": true
   },
   "featured": {
     "main": "shadow-play",
@@ -210,7 +211,8 @@
       "asin": "B0HB13SHPQ",
       "readTime": "95 min",
       "releaseOrder": 15,
-      "new": true
+      "new": true,
+      "kindleUnlimited": true
     },
     {
       "slug": "the-guest",
@@ -231,7 +233,8 @@
       "asin": "B0HB4WLQKF",
       "readTime": "46 min",
       "releaseOrder": 14,
-      "new": true
+      "new": true,
+      "kindleUnlimited": true
     },
     {
       "slug": "the-monkey-game",
@@ -252,7 +255,8 @@
       "price": "$2.99",
       "asin": "B0H9ZL99KL",
       "releaseOrder": 13,
-      "new": true
+      "new": true,
+      "kindleUnlimited": true
     },
     {
       "slug": "mad",
@@ -273,7 +277,8 @@
       "price": "$2.99",
       "asin": "B0H9ZKH152",
       "releaseOrder": 12,
-      "new": true
+      "new": true,
+      "kindleUnlimited": true
     },
     {
       "slug": "the-fitting-room",
@@ -294,7 +299,8 @@
       "price": "$2.99",
       "asin": "B0HB121DJX",
       "releaseOrder": 11,
-      "new": true
+      "new": true,
+      "kindleUnlimited": true
     },
     {
       "slug": "my-first-brazilian",
@@ -314,7 +320,8 @@
       "price": "$2.99",
       "asin": "B0H9YKCMB7",
       "releaseOrder": 10,
-      "new": true
+      "new": true,
+      "kindleUnlimited": true
     },
     {
       "slug": "black-book-1-the-wildcat",
@@ -340,7 +347,9 @@
       "asin": "B0H9XTX6G3",
       "releaseOrder": 9,
       "new": true,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "excerptNote": "Opening excerpt on the book page was written for the site on 2 Jan 2027 because no manuscript excerpt was in the repo. Replace with the published first pages if they differ.",
+      "excerptNote": "Opening excerpt on the book page was written for the site on 2 Jan 2027 because no manuscript excerpt was in the repo. Replace with the published first pages if they differ."
     },
     {
       "slug": "the-night-swim",
@@ -362,7 +371,8 @@
       "price": "$2.99",
       "asin": "B0H9JJDZM5",
       "readTime": "30 min",
-      "releaseOrder": 8
+      "releaseOrder": 8,
+      "kindleUnlimited": true
     },
     {
       "slug": "the-dare",
@@ -388,7 +398,8 @@
       "price": "$2.99",
       "asin": "B0H9J644BW",
       "readTime": "37 min",
-      "releaseOrder": 7
+      "releaseOrder": 7,
+      "kindleUnlimited": true
     },
     {
       "slug": "the-forbidden-touch",
@@ -409,7 +420,8 @@
       "price": "$2.99",
       "asin": "B0GRPV79R3",
       "readTime": "40 min",
-      "releaseOrder": 6
+      "releaseOrder": 6,
+      "kindleUnlimited": true
     },
     {
       "slug": "the-reflection",
@@ -430,7 +442,8 @@
       "price": "$2.99",
       "asin": "B0GRPL3G7W",
       "readTime": "35 min",
-      "releaseOrder": 5
+      "releaseOrder": 5,
+      "kindleUnlimited": true
     },
     {
       "slug": "flight-sk4481",
@@ -451,7 +464,8 @@
       "price": "$0.99",
       "asin": "B0GRNNMCZG",
       "readTime": "25 min",
-      "releaseOrder": 3
+      "releaseOrder": 3,
+      "kindleUnlimited": true
     },
     {
       "slug": "posed-the-bait",
@@ -476,7 +490,8 @@
       "price": "$2.99",
       "asin": "B0GR73K6DQ",
       "readTime": "45 min",
-      "releaseOrder": 2
+      "releaseOrder": 2,
+      "kindleUnlimited": true
     },
     {
       "slug": "the-bus-ride",
@@ -498,7 +513,8 @@
       "asin": "B0GQZ5YMSD",
       "readTime": "20 min",
       "releaseOrder": 1,
-      "badgeRemovedComment": "Removed: Amazon no longer shows a #1 Bestseller badge. Restore only with current evidence."
+      "badgeRemovedComment": "Removed: Amazon no longer shows a #1 Bestseller badge. Restore only with current evidence.",
+      "kindleUnlimited": true
     },
     {
       "slug": "the-night-shift",
@@ -577,7 +593,8 @@
       "releaseOrder": 16,
       "asin": "B0HCJ73XS1",
       "readTime": "55 min",
-      "new": true
+      "new": true,
+      "kindleUnlimited": true
     },
     {
       "slug": "black-book-2-the-game",

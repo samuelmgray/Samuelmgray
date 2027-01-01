@@ -26,3 +26,7 @@ Every Amazon product URL is built from the ASIN in `books-data.json`. To add a t
 ## Reader quotes
 
 Homepage quotes sit behind `site.showReaderQuotes`. Set it to `false` and rebuild to hide the reviews section without deleting the copy.
+
+## Kindle Unlimited
+
+Every live Amazon title currently has `"kindleUnlimited": true`. If a title leaves Kindle Unlimited, set that flag to `false` and rebuild. The KU buttons come from this flag.

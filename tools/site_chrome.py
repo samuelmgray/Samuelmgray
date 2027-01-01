@@ -324,11 +324,21 @@ def patch_book_page(html, book, query, amazon_author):
             html,
             count=1,
         )
+        ku_btn = (
+            f'<a href="{url}" class="buy-btn-ku" target="_blank" rel="noopener">'
+            f'Read free with Kindle Unlimited</a>'
+        )
         if book.get("kindleUnlimited") and "Read free with Kindle Unlimited" not in html:
             html = html.replace(
                 f'Buy on Amazon — {price}</a>',
-                f'Buy on Amazon — {price}</a>\n          <a href="{url}" class="buy-btn-ku" target="_blank" rel="noopener">Read free with Kindle Unlimited</a>',
+                f'Buy on Amazon — {price}</a>\n          {ku_btn}',
                 1,
+            )
+        elif not book.get("kindleUnlimited"):
+            html = re.sub(
+                r'\s*<a href="https://www\.amazon\.com/dp/[^"]+" class="buy-btn-ku"[^>]*>Read free with Kindle Unlimited</a>',
+                "",
+                html,
             )
 
     # Book JSON-LD: ensure offers.url uses the central Amazon helper

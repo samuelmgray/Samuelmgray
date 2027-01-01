@@ -89,7 +89,7 @@ def cta_row(b):
         ku = ""
         if b.get("kindleUnlimited"):
             ku = (f'<a href="{amazon(b)}" target="_blank" rel="noopener" class="book-read-link ghost">'
-                  f'Read free with Kindle Unlimited</a>')
+                  f'Kindle Unlimited</a>')
         return (f'<a href="{amazon(b)}" target="_blank" rel="noopener" class="book-amazon-link">Buy on Amazon — {b["price"]}</a>'
                 f'{ku}'
                 f'<a href="{page(b)}" class="book-read-link ghost">Details</a>')
