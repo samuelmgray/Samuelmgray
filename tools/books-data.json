@@ -7,15 +7,29 @@
     "readerQuotes": [],
     "readerQuotesComment": "Verified reader quotes only. Leave this list empty until real, attributable reviews exist. The homepage reviews section is omitted while the list is empty.",
     "contactEmail": "contact@samuelmgray.com",
-    "kuNote": "Owner confirmed on 2 Jan 2027 that every Amazon title is in Kindle Unlimited. Titles were submitted June–September 2026; KDP Select enrollment can lapse later in 2027. Set kindleUnlimited to false on a book and rebuild to remove its KU button.",
-    "kindleUnlimited": true
+    "kuNote": "Owner confirmed on 2 Jan 2027 that every Amazon title is enrolled. Amazon now brands the subscription Kindle+ (formerly Kindle Unlimited). Set subscription to false on a book and rebuild to remove its subscription label.",
+    "kindleUnlimited": true,
+    "subscriptionName": "Kindle+",
+    "subscriptionFormerName": "Kindle Unlimited",
+    "subscriptionComment": "Amazon renamed Kindle Unlimited to Kindle+ on 22 Oct 2026. Change subscriptionName here to rename the service everywhere. Per-book enrollment uses subscription (falls back to kindleUnlimited).",
+    "ageGateDays": 30,
+    "newsletterGift": "The Night Shift: Maria's Perspective",
+    "newsletterGiftComment": "Exact gift name shown next to every signup form. Frequency is omitted until the owner confirms it.",
+    "priceNote": "Displayed prices are US list prices and may differ on other Amazon marketplaces.",
+    "mailerLiteForm": "0yEjb2",
+    "analytics": {
+      "provider": "vercel-web-analytics",
+      "customEvents": true,
+      "customEventsNote": "Vercel custom events require a Pro or Enterprise plan. Page views still work on Hobby. Events fail silently if the plan does not include them, and navigation is never blocked."
+    }
   },
   "featured": {
-    "main": "shadow-play",
-    "side": [
-      "the-bus-ride",
-      "black-book-1-the-wildcat"
-    ]
+    "main": "black-book-1-the-wildcat",
+    "heroMode": "series",
+    "heroSeries": "The Black Book",
+    "freeStory": "the-night-shift",
+    "standalone": "flight-sk4481",
+    "comment": "Set featured.main to seven-nights (and heroMode to book) to make Seven Nights the homepage hero at launch. Restore black-book-1-the-wildcat and heroMode series for the default."
   },
   "doorsComment": "Mood-dørene på forsiden OG kildedata for tema-sidene (stories-<slug>.html). 'tags' bestemmer antallet som vises på døren, hvilke bøker tema-siden lister, og hvilke filtre The Library slår på (OR innen mood-gruppen) — så tallet stemmer alltid med hva leseren faktisk får se. Alle tags må finnes i MOOD_PILLS i build_catalog.py. 'intro' er redaksjonell tekst som gjør tema-siden til reelt innhold og ikke en tynn lenkeliste — den er SFW (ingen rating=adult på disse sidene).",
   "doors": [
@@ -114,16 +128,14 @@
   },
   "shelfComment": "Forsidehyllen («Touch one and it confesses»). Rekkefølgen her er visningsrekkefølgen. Holder også $0.99-inngangen The Bus Ride inne.",
   "shelf": [
-    "black-book-2-the-game",
     "shadow-play",
+    "the-river",
     "the-guest",
-    "the-monkey-game",
-    "mad",
-    "the-fitting-room",
-    "my-first-brazilian",
-    "black-book-1-the-wildcat",
     "the-bus-ride",
-    "the-river"
+    "flight-sk4481",
+    "the-forbidden-touch",
+    "the-reflection",
+    "the-night-swim"
   ],
   "newReleases": [
     "black-book-2-the-game",
@@ -136,9 +148,9 @@
     "black-book-1-the-wildcat"
   ],
   "startHere": [
+    "black-book-1-the-wildcat",
     "the-night-shift",
-    "the-bus-ride",
-    "black-book-1-the-wildcat"
+    "the-bus-ride"
   ],
   "seriesCards": [
     {
@@ -146,7 +158,7 @@
       "url": "the-black-book.html",
       "cover": "assets/images/covers/web/black-book-1-the-wildcat.jpg",
       "books": 5,
-      "status": "Complete series — all five books out now",
+      "status": "Complete — all five books available",
       "desc": "A five-book erotic psychological thriller about masks, desire, obsession and trust. Read in order — it ends where it began: at the club, with a single name said out loud.",
       "tags": [
         "series",
@@ -155,14 +167,29 @@
         "psychological",
         "dark",
         "BDSM"
-      ]
+      ],
+      "slug": "the-black-book",
+      "pairing": "M/F, with F/F scenes in later books",
+      "tropes": [
+        "masks",
+        "psychological",
+        "dark",
+        "BDSM"
+      ],
+      "complete": true,
+      "premise": [
+        "A masked night, a stolen secret, and a game that does not end when the masks come off.",
+        "The Black Book follows Sven and Kristina through five books. Read them in order: each book starts from what the previous one made impossible to unknow.",
+        "Book one, The Wildcat, is $0.99. Books two to five are $2.99 each."
+      ],
+      "boxSet": null
     },
     {
       "name": "The Dare Trilogy",
-      "url": "the-dare.html",
+      "url": "the-dare-trilogy.html",
       "cover": "assets/images/covers/web/the-dare.jpg",
       "books": 3,
-      "status": "Book One available now · $2.99",
+      "status": "Book 1 available now",
       "desc": "Two best friends, a game of escalating dares, and a secret folder only one of them knows exists. The game has barely begun.",
       "tags": [
         "series",
@@ -171,14 +198,30 @@
         "escalation",
         "psychological",
         "voyeurism"
-      ]
+      ],
+      "slug": "the-dare-trilogy",
+      "pairing": "F/F",
+      "tropes": [
+        "dare",
+        "escalation",
+        "voyeurism",
+        "psychological"
+      ],
+      "complete": false,
+      "plannedBooks": 3,
+      "premise": [
+        "Two best friends start a game of escalating dares. One of them is keeping a folder the other does not know exists.",
+        "Book one, The Dare, is available now. Later volumes are not yet published, and no release dates are set.",
+        "Join the newsletter if you want to hear when the next book is ready."
+      ],
+      "boxSet": null
     },
     {
       "name": "Posed",
-      "url": "posed-the-bait.html",
+      "url": "posed-series.html",
       "cover": "assets/images/covers/web/posed-the-bait.jpg",
       "books": 2,
-      "status": "Part One available now · $2.99",
+      "status": "Book 1 available now",
       "desc": "An art class, a devastating life model, and a game someone else is directing. The trap is set in part one.",
       "tags": [
         "series",
@@ -186,7 +229,22 @@
         "power play",
         "art",
         "seduction"
-      ]
+      ],
+      "slug": "posed-series",
+      "pairing": "M/F",
+      "tropes": [
+        "power play",
+        "art",
+        "seduction"
+      ],
+      "complete": false,
+      "plannedBooks": 2,
+      "premise": [
+        "An art class, a life model, and a game someone else is directing.",
+        "Part one, Posed: The Bait, is available now. The next volume is not yet published, and no release date is set.",
+        "Join the newsletter if you want to hear when the next book is ready."
+      ],
+      "boxSet": null
     }
   ],
   "books": [
@@ -212,7 +270,49 @@
       "readTime": "95 min",
       "releaseOrder": 15,
       "new": true,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Four friends in a car at night. In the back seat, Elias — orderly, predictable, half-asleep in his own life. Beside him, Lea. Her boyfriend sleeps against the window, half a meter away, while her hand finds Elias’s in the dark.",
+        "By morning it should have been a mistake. Instead, it becomes a game.",
+        "She sets the rules: a text from an unknown number, a café where he must sit close enough to hear her lie, an empty room with a bed, a blindfold, and a key placed on his tongue. Every round pulls Elias deeper — from spectator to player, from player to stake. Because Lea is not just playing with him. She is playing for something. And when a weekend at a cabin with her unsuspecting boyfriend forces them both to perform “normal” at close range, the game stops being a game.",
+        "One word keeps Elias breathing: afterward. But afterward has a price, and someone innocent is going to pay it.",
+        "Shadow Play is a slow-burn novella of psychological seduction, escalating risk, and the moment a secret affair must choose between the shadows and the light — for readers who like their heat intelligent, their tension unbearable, and their endings earned."
+      ],
+      "excerpt": [
+        "There were four of us in the car, heading home from a party that had lasted exactly long enough. Two friends up front, deep in a loud, almost academic argument about a forgotten nineties band. And then there was us, in the back seat. Me on the right, her in the middle, and her boyfriend against the left window. He’d been up before the birds, drunk like a sponge, and fallen asleep almost the moment his seatbelt clicked into place. His head knocked softly against the glass in time with the road, and his breath left a small, pulsing patch of fog on the window with every exhale. The highway unrolled ahead of us like an endless dark ribbon, broken only by the rhythmic orange floods of the streetlights.",
+        "The silence between the three of us in the back was a different kind of silence than the friendly one up front. It was charged, full of unsaid things from the evening. I felt the cold from the car window seeping into my jacket sleeve.",
+        "“My hands are freezing,” I said, my voice barely an audible whisper over the engine.",
+        "She didn’t turn, but her eyes flicked toward me at the edge of her vision. “Come here,” she answered, just as low, almost secret. “I’ll warm you.”",
+        "The movement was small, but electric. She lifted the hem of her thick sweater, just enough to create an opening, an invitation into the warmth. I hesitated a fraction of a second, one moment in which my brain screamed every possible warning. Then I gave in. I slid my cold hands in under the fabric, against the smooth, warm skin of her stomach. She drew a deep breath, a movement that lifted her stomach against my hands, and I felt it as a small jolt under my fingertips.",
+        "Up front, the driver gestured wildly to underline some point about a perfect transition in a playlist. His friend laughed and turned up the volume. Neither of them looked back. Their world was the music and the road. Our world was this small, dark space between the seats.",
+        "“Better?” she whispered, her lips barely moving.",
+        "I nodded, unable to form words. My hands were beginning to thaw, but the thought of removing them was unthinkable.",
+        "Her boyfriend beside her, the sleeping obstacle, only leaned heavier against the window, mouth half open in a dreamless stupor. She gave me a brief, intense sideways look. It was a look that tore down all doubt; it was a question, a permission, and a command all at once."
+      ],
+      "excerptNote": "A short excerpt from chapter one — The Car Ride.",
+      "excerptWordCount": 428,
+      "pairing": "M/F",
+      "tropes": [
+        "slow burn",
+        "psychological",
+        "dark",
+        "deception"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "black-book-1-the-wildcat",
+        "the-guest",
+        "the-river"
+      ],
+      "wordCount": 22800
     },
     {
       "slug": "the-guest",
@@ -234,7 +334,32 @@
       "readTime": "46 min",
       "releaseOrder": 14,
       "new": true,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "When Linda agrees to let her husband's old college friend share their bed for the weekend, she tells herself it's just a practical solution.",
+        "But lying in the dark between two men — her sleeping husband on one side, a stranger on the other — she discovers something she never expected: the ache of wanting what she shouldn't have.",
+        "A knee that presses too close. A hand that wanders in the dark. The maddening question: is he asleep, or does he know exactly what he's doing?",
+        "By the time he whispers four words that shatter every excuse she's ever made, Linda has already crossed a line she can't come back from. And the real shock? It isn't coming from the guest."
+      ],
+      "pairing": "M/F/M",
+      "tropes": [
+        "slow burn",
+        "awakening",
+        "psychological"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "shadow-play",
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "the-monkey-game",
@@ -256,7 +381,34 @@
       "asin": "B0H9ZL99KL",
       "releaseOrder": 13,
       "new": true,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "A boring Saturday night. An empty house. A random video chat with a stranger who has one rule: monkey see, monkey do.",
+        "What starts as a harmless truth-or-dare between Amalie and a mysterious, faceless man quickly escalates into something she never imagined. Each level pushes her further — past her inhibitions, past her boundaries, past the point of no return. And she doesn't want to stop.",
+        "But when the game ends and she thinks it's over, a single photo arrives on her phone. Taken from outside her window. Right now.",
+        "The Monkey Game is a scorching erotic thriller about desire, anonymity, and the terrifying thrill of being watched by someone who knows exactly who you are."
+      ],
+      "pairing": "M/F",
+      "tropes": [
+        "dare",
+        "escalation",
+        "voyeurism",
+        "dark"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "the-dare",
+        "flight-sk4481",
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "mad",
@@ -278,7 +430,32 @@
       "asin": "B0H9ZKH152",
       "releaseOrder": 12,
       "new": true,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Jonas has just closed the biggest deal of his career. His father-in-law Henrik suggests they celebrate — but some victories demand a different kind of toast.",
+        "What begins as a night of champagne and curiosity leads Jonas through the doors of a London gentleman's club, where two women and a bottle of tequila dismantle every boundary he thought he had. Then he sees a familiar face across the room.",
+        "By morning, Jonas owes £5,200 he can't explain, carries a secret he can't share, and sits in silence beside the one man who knows everything.",
+        "Some victories come at a price. Some prices buy your silence forever."
+      ],
+      "pairing": "M/F/F",
+      "tropes": [
+        "dark",
+        "power play",
+        "psychological"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "black-book-1-the-wildcat",
+        "the-night-swim"
+      ]
     },
     {
       "slug": "the-fitting-room",
@@ -300,7 +477,35 @@
       "asin": "B0HB121DJX",
       "releaseOrder": 11,
       "new": true,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "She built a game. Now she's about to lose control of it.",
+        "For six months, Stina has wielded her power carefully — holding his gaze one second too long, letting her fingers brush his as she hands him packages, building an intricate web of desire with every smile. In a shop where she's supposed to be helpful and small, this silent game gives her back what her past took away: control.",
+        "Alex is just a regular customer with desperate eyes and an expensive sock drawer. Until Thursday afternoon, when he walks up and offers her money for something real. Something that shatters the careful distance between them.",
+        "As she leads him deeper into the shop — into a fitting room with mirrors that reveal everything, with only a thin curtain between them and discovery — Stina realizes too late that she's no longer the architect of this encounter. That control, once relinquished, is impossible to reclaim.",
+        "A dual-POV exploration of power, desire, and the moment when the game becomes something terrifyingly real."
+      ],
+      "pairing": "M/F",
+      "tropes": [
+        "power play",
+        "voyeurism",
+        "public setting",
+        "psychological"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "posed-the-bait",
+        "the-bus-ride",
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "my-first-brazilian",
@@ -321,7 +526,31 @@
       "asin": "B0H9YKCMB7",
       "releaseOrder": 10,
       "new": true,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Lisa never thought a birthday gift of a Brazilian wax would change everything.",
+        "Pressured by friends to be “beach ready” for Crete, she walks into a luxurious salon expecting clinical efficiency. Instead, Elena — the technician with dark eyes and commanding presence — awakens desires Lisa has spent years burying. As professional boundaries blur with every touch, Lisa discovers a door inside herself she never knew existed.",
+        "A story about the moment everything shifts. A journey from denial to surrender. A secret that will follow her all the way to Greece."
+      ],
+      "pairing": "F/F",
+      "tropes": [
+        "first time",
+        "awakening",
+        "slow burn"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "the-dare",
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "black-book-1-the-wildcat",
@@ -351,7 +580,35 @@
       "excerptNote": "Verbatim opening from the English manuscript, chapter 1. Stops before the passage becomes explicit.",
       "excerpt": [
         "The main auditorium in the science building was a steep bowl of gray concrete and dark wood, but to me it was an amphitheater where the center of the universe played itself out every Tuesday and Friday between ten and twelve. A few rows ahead of me sat Kristina. She wasn’t just pretty; she was a physical impossibility, a luminous anomaly in a sea of tired students in hoodies."
-      ]
+      ],
+      "blurb": [
+        "Sven is the nice guy. The one who waits, hopes, and loses.",
+        "After walking in on his girlfriend with another man, he moves in with Markus — a charismatic predator who keeps a black leather book documenting every one of his hundred conquests. Markus offers to teach him the rules of the game, and Sven has one target in mind: Kristina, the golden, untouchable girl from his engineering class. The angel.",
+        "Then Markus plans conquest number one hundred. A mysterious woman from an app. A masked threesome. One night, no names, no faces. Sven agrees to one final lesson — and discovers that the insatiable wildcat behind the cat mask is the same woman he wants to marry.",
+        "Now Sven knows her deepest secret. And she has no idea.",
+        "The first book in The Black Book series: an erotic psychological thriller about masks, desire, and the moment the nice guy stops playing nice."
+      ],
+      "excerptWordCount": 69,
+      "pairing": "M/F",
+      "tropes": [
+        "masks",
+        "psychological",
+        "dark"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "black-book-2-the-game"
+      ],
+      "seriesIndex": 1,
+      "seriesTotal": 5
     },
     {
       "slug": "the-night-swim",
@@ -374,7 +631,45 @@
       "asin": "B0H9JJDZM5",
       "readTime": "30 min",
       "releaseOrder": 8,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "A summer garden party. String lights. Grill smoke. And a woman's knee pressing against yours under the table while her husband watches from across the lawn.",
+        "Leo tells himself he'll leave early. He doesn't. When Maria's touches escalate from accidental to unmistakable — a hand on his thigh, a flash of bare skin in the moonlight, a whispered dare — he tells himself he'll stop. He doesn't do that either. And when the group strips naked for a midnight swim in the dark, still water, what happens beneath the surface will change everything Leo thought he knew about desire, loyalty, and himself.",
+        "But the real shock comes a week later, when Daniel hands him a gift.",
+        "The Night Swim is a story about the line between watching and being watched — and what happens when someone erases it completely."
+      ],
+      "excerpt": [
+        "I hadn’t planned on staying long. It was one of those things you tell yourself to justify going at all — that you’ll just pop in, show your face, drink one beer, and disappear before anyone notices. But the truth was I’d been sitting alone in my apartment for three days, a half-finished report glowing on the screen and a silence that was beginning to weigh more than it should. When Daniel’s invitation came, I recognized a weakness in myself that I didn’t like. Not for the party. For her.",
+        "It was one of those evenings in late July when the day refuses to die. The sky above the garden was a deep, saturated blue — someone had held a flame beneath the horizon and forgotten to put it out. String lights were strung between the old apple trees, casting golden, dancing flecks on the freshly mowed grass. Grill smoke hung like a thin veil over everything, mixed with the smell of charred marinade and sunscreen and something sweet from the hedgerow. There was a steady cacophony of clinking glasses, muted laughter, and conversations that blended into the distinctive sound of a summer party just large enough that you can hide, but just small enough that someone will find you.",
+        "Daniel met me at the gate. He placed a hand on my shoulder, firm and warm, and steered me into the garden with a sense of ownership that made me wonder whether it was me or the lawn he was proud of. “Leo! Finally. I saved you a seat at the table.” He smiled broadly, and there was something in the way he said it — a seat, not just a chair — that I only understood the significance of afterward. He led me straight there, between Petter, his buddy who always told jokes no one laughed at, and an empty chair. “Maria will be here any minute,” he added, in a tone that implied this was a foregone conclusion. Then he disappeared toward the grill.",
+        "I should have reacted to that. To the empty chair. To the small, calculated precision of the arrangement. But I didn’t, because in that moment, Maria arrived.",
+        "She moved through the garden with an effortless elegance that made everything around her seem slightly too try-hard by comparison. A simple white sundress that hugged her curves without clinging. Bare shoulders with a stripe of sun. And a gaze — intelligent, warm, and with a wicked spark deep in those dark eyes that promised serious trouble for anyone who let themselves get caught by it. She was here with Daniel. Her husband. My friend. And I hated him for it, with a quiet, shameful intensity I’d never have admitted to anyone.",
+        "“There you are,” she said as she sat down beside me. As if she’d been looking. Maybe she had. The scent of her hit me first — citrus and warm skin — and I registered a cramp deep in my stomach that had nothing to do with hunger.",
+        "“Where’s Daniel?” I asked, mostly to have something to say, and to remind myself that he existed."
+      ],
+      "excerptNote": "A short excerpt from the beginning of the story.",
+      "excerptWordCount": 520,
+      "pairing": "F/M/M",
+      "tropes": [
+        "hotwife",
+        "voyeurism",
+        "power play",
+        "BDSM"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "the-guest",
+        "mad",
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "the-dare",
@@ -401,7 +696,59 @@
       "asin": "B0H9J644BW",
       "readTime": "37 min",
       "releaseOrder": 7,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Every game has rules. Theirs had only one: don't stop.",
+        "It starts as a joke between two bored best friends — a dare at McDonald's that should have ended with nervous laughter and cold fries. But when Maja suggests they keep going, each dare more reckless than the last, Thea says yes. And yes. And yes.",
+        "A flash in a dim booth. A stranger's gaze on the city bus. A pizza delivery boy who gets far more than he ordered. With every escalation, the line between thrill and obsession blurs — and Maja discovers that the game was never about the dares at all.",
+        "It was always about Thea.",
+        "The Dare is the first book in a provocative new trilogy from Samuel M. Gray — a story of hidden desire, escalating games, and the private performances we stage for the people we can never have."
+      ],
+      "excerpt": [
+        "The rain lashed against the tall windows of the McDonald’s at Oasen Mall, casting a gray, distorted filter over a world that already felt colorless. Inside, the air was thick with the cloying, nauseating smell of frying oil and cleaning solution. A child was screaming somewhere behind us, and the steady beeping from the kitchen was the soundtrack to our shared apathy.",
+        "I sat watching Thea.",
+        "It was what I always ended up doing. In the cafeteria, on the bus, in lecture halls, at parties where the music was too loud to talk—my gaze always found its way back to her. It had become a habit I no longer tried to explain to myself. She was absently stirring a half-melted McFlurry with a limp plastic spoon, her thumb moving in a monotonous, endless dance across her phone screen. We’d been sitting like this for close to an hour, trapped in a bubble of total, echoing boredom.",
+        "Even here, in the harsh, sterile glow of the fluorescent tubes overhead, she was striking. Her black, tight-fitting sweater accentuated a body that was a perfect balance of lean strength and soft curves. The skin of her throat had a golden tone that made the clinical light seem warmer than it was.",
+        "Especially her breasts. They weren’t vulgar, but they were undeniably present—firm, round, with a confidence I could only dream of. I’d studied them hundreds of times. The precise shape under different fabrics. How they moved when she laughed, the small, heavy sway that was barely visible under a thick sweater but impossible to miss under a thin t-shirt. The outline of her nipples through thin cotton on cold days, two small, defiant points that pulled my gaze like magnets.",
+        "I felt it again. The slow-burning hunger that had nothing to do with food.",
+        "“Seriously,” Thea said, dropping her phone on the table with a slap. “If I see one more picture of someone who’s found themselves on a mountaintop in Peru, I’m going to throw up.”",
+        "I shrugged. “The biggest thrill of my life today was choosing between a Big Mac and a McFeast.”",
+        "“That’s the saddest thing I’ve ever heard.”",
+        "“It wasn’t even exciting. I chose Big Mac. Like always.”",
+        "We fell silent again. This was our life now. A series of uninspired choices and other people’s perfectly curated happiness. Outside the window, a woman with a stroller pulled her gray raincoat tighter around herself, and for a second it felt as though the entire world was wrapped in plastic.",
+        "I looked at Thea again. She’d rested her chin in her hand and was staring blankly into space with the expression she got when the boredom began to physically hurt. Her lips were slightly parted, and a dark lock of hair had fallen across one eye. Something in my chest tightened.",
+        "A dark, impulsive idea began to take shape in my head. Not born of pure desperation. Born of something deeper, something that had been smoldering far longer than this Tuesday. A way to finally see what I’d been fantasizing about. An excuse dressed as spontaneity.",
+        "“I have an idea,” I said, leaning forward across the sticky table.",
+        "Thea looked up, her gaze flat and uninterested. “If it involves going to the movies, I can’t be bothered.”",
+        "My smile grew. “No. Something more fun. Something more dangerous. Let’s start a game.”",
+        "Thea’s eyes narrowed. A tiny spark of curiosity—the first in hours. “A game?”",
+        "“The rules are simple,” I continued, feeling my pulse begin to rise. “We dare each other. Taking turns. No limits, and whoever backs down is a coward.”",
+        "Thea was smiling now. A real smile. The smile that transformed her face from beautiful to dazzling, that brought small wrinkles around her eyes and revealed the one slightly crooked canine she was so self-conscious about. “Okay, you lunatic. I’m in. You first.”"
+      ],
+      "excerptNote": "A short excerpt from the beginning of the story.",
+      "excerptWordCount": 643,
+      "pairing": "F/F",
+      "tropes": [
+        "dare",
+        "escalation",
+        "psychological",
+        "voyeurism"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "my-first-brazilian",
+        "the-night-swim"
+      ],
+      "seriesIndex": 1,
+      "seriesTotal": 3
     },
     {
       "slug": "the-forbidden-touch",
@@ -423,7 +770,42 @@
       "asin": "B0GRPV79R3",
       "readTime": "40 min",
       "releaseOrder": 6,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "A barbed wire fence. A torn thigh. A late-night emergency room where the fluorescent light kills all shadows.",
+        "Thea sits half-naked on an examination table while a young resident stitches her wound. His touch is precise, clinical, utterly professional. But something changes — millimeter by millimeter, breath by breath — and in the sterile silence between them, a single thumb begins to trace slow, forbidden circles on her skin.",
+        "Neither of them says a word about it.",
+        "The Forbidden Touch is a masterclass in unspoken desire — a slow-burn story where nothing explicit happens, and everything does. For adult readers 18+."
+      ],
+      "excerpt": [
+        "The room was a white, rectangular box of pure function. Everything in it was designed to suppress, to neutralize. The harsh, blue-white light from the fixture in the ceiling killed all shadows and revealed everything mercilessly. The air was thick with the sharp, clean smell of antiseptic, a scent that seemed to sterilize even thoughts, leaving nothing but disease and injury.",
+        "The silence was total, broken only by the low, even hum of the ventilation system and the dry, crinkling sound of the paper on the examination bench beneath me with every slight movement.",
+        "I sat on the edge of the bench, feeling a hot, creeping sense of humiliation. My feet didn't reach the gray linoleum floor, and I dangled them like a child. But I didn't feel like a child. I felt like an idiot. A full-grown art school student who had somehow managed to acquire the most clichéd and embarrassing injury imaginable. If this were a painting, it would be titled something ironic — \"Study of a Woman Who Should Have Known Better.\" Acrylic on desperation.",
+        "Two hours ago, I had stood in a gallery in Grünerløkka with a wine glass in hand, pretending to look at art. An opening. The graduating exhibition of the class ahead of me. I had gone to support a friend, but the real reason, the one I wouldn't admit to myself, was that I knew Martin would be there. My own face in the mirror that evening: mascara, the red dress, the small hope I thought I had hidden well enough. And then — his hand on the back of someone else's neck. A blonde girl with a broad smile and a soft, easy laugh that carried through the entire space. Three weeks. It had been three weeks since he said he needed time.",
+        "I drank the wine too quickly. Set the glass down. Walked out into the November night without saying goodbye to anyone. And then, because I was who I was — impulsive, angry, slightly drunk, and too proud to take the long way around the construction site at Tøyen — I climbed over a barbed wire fence. The last thing I remember before the pain was the absurd thought: this is exactly the kind of action Martin always said would get me into trouble."
+      ],
+      "excerptNote": "A short excerpt from the beginning of the story.",
+      "excerptWordCount": 385,
+      "pairing": "M/F",
+      "tropes": [
+        "slow burn",
+        "power play",
+        "psychological",
+        "medical"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "the-bus-ride",
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "the-reflection",
@@ -445,7 +827,45 @@
       "asin": "B0GRPL3G7W",
       "readTime": "35 min",
       "releaseOrder": 5,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Two identical faces in the mirror. One reflection becomes the other.",
+        "When Silje glimpses herself in her twin sister's bathroom, she realizes what everyone else has always known: she and Maja are interchangeable. But Maja has everything — the warmth, the love, the future with Jakob. So when Maja leaves and Jakob arrives early, Silje makes a choice that will unravel them all.",
+        "She doesn't stop at one encounter. Each carefully orchestrated moment plants seeds of doubt — in Jakob's mind, in Maja's heart. Soon she's convinced them both that what they're missing isn't another person, but another version of Maja. A wilder, darker reflection.",
+        "What starts as impersonation becomes something more dangerous: a calculated unraveling of identity and desire. For adult readers 18+."
+      ],
+      "excerpt": [
+        "My name is Silje. Maja, my twin sister, was my other half, my reflection. We shared everything as children—clothes, friends, secrets—until we stopped sharing them. We were identical twins, she and I, almost perfectly matched when we looked at each other. But there was a difference. She was the sun, and I was the shadow.",
+        "Jakob was everything I had ever wanted in a man, but never dared to admit. He wasn't just beautiful—he had this way of seeing people that made them feel seen. When he looked at Maja, I saw it in his eyes. She was his everything.",
+        "This evening was no exception. I sat on their soft sofa and watched them preparing dinner together in the kitchen. Maja gave instructions, Jakob executed. They moved around each other with a naturalness that hurt to watch.",
+        "I sat there and observed them. How his hand found her back while she was talking. How she didn't even register the touch while she spoke. That's what made it unbearable—that he loved her in a way that was so... normal. So safe. So ordinary. And I was the opposite of all that. I was danger. I was a secret. I was everything she would never be.",
+        "\"You're so quiet tonight,\" Maja said, setting a bowl of salad on the table. \"Just tired,\" I said, the lie coming easily. \"The myth of work.\"",
+        "\"And Jakob says he wants to take things further soon,\" Maja said cheerfully as she set the table. \"Maybe an engagement in the summer. I'm so happy, Silje. I never thought I'd find someone like him.\"",
+        "That was the second. That moment when time began to drain away. An engagement. Summer. A shared future that didn't include me, that couldn't include me, that would shut me out forever. Something broke inside me—something that had been waiting beneath all the shame and loyalty. Something that said: do something now, or lose him forever.",
+        "When Jakob gave Maja a small touch on the shoulder as he passed, I saw it. A light squeeze. Such enormous love. Something cracked inside me—a moment of such intense jealousy that I had to grip the back of the sofa."
+      ],
+      "excerptNote": "A short excerpt from the beginning of the story.",
+      "excerptWordCount": 363,
+      "pairing": "M/F",
+      "tropes": [
+        "psychological",
+        "identity",
+        "deception",
+        "dark"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "black-book-1-the-wildcat",
+        "shadow-play"
+      ]
     },
     {
       "slug": "flight-sk4481",
@@ -467,7 +887,42 @@
       "asin": "B0GRNNMCZG",
       "readTime": "25 min",
       "releaseOrder": 3,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "A shared armrest. An accidental touch. A game of dares at 30,000 feet — each one bolder than the last.",
+        "It starts in the departure lounge: a glance held one second too long. By the time the cabin lights dim, the stranger from the gate is sitting close enough to whisper — and what she proposes isn't a conversation. It's a game. One rule, no limits, and a plane full of sleeping witnesses one gasp away.",
+        "An explicit erotic short story about strangers, escalation, and the precise moment a dare stops being a game. For adult readers 18+."
+      ],
+      "excerpt": [
+        "My mind was a fog of formulas, derivations, and a bottomless sense of emptiness. Three years of engineering had given me a language for everything that could be measured, weighed, and proven — force, resistance, load limits. But for what was happening inside me, that flatline of meaning following my last exam, I had no formula.",
+        "Exams were over. My grades were good. Better than good — I'd delivered, as always. For twenty-two years I'd done exactly what was expected of me: followed the syllabus, met the deadline, gotten the pass. And now I sat here without a single rule to follow, discovering that the only thing I was good at was doing as I was told.",
+        "I sat slumped in a hard plastic chair at gate 19 in an airport in northern Norway, staring out at the sharp, snow-capped mountains ringing the runway. They were beautiful, but in a cold, dismissive way. The way I felt.",
+        "Who was I without the reading lists, without the exam deadlines, without the constant reassurance that the next step had already been defined? For three years I had existed inside a structure. Now the structure was gone, and what remained was just — me. And \"me\" turned out to be surprisingly little. An empty variable. An answer without an equation.",
+        "Then I saw her.",
+        "She sat a few rows away, in one of the more comfortable chairs by the window. Early thirties, maybe. Dressed in a simple but obviously expensive cream cashmere sweater and dark, tailored trousers. Her hair was dark and cut in an elegant, shoulder-length style. She was reading a thick hardcover, and the way she was utterly absorbed in it — untouched by the sterile airport noise around her — was the most seductive thing I had ever seen."
+      ],
+      "excerptNote": "A short excerpt from the beginning of the story.",
+      "excerptWordCount": 299,
+      "pairing": "M/F",
+      "tropes": [
+        "stranger encounter",
+        "dare",
+        "escalation",
+        "psychological"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "the-bus-ride",
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "posed-the-bait",
@@ -493,7 +948,59 @@
       "asin": "B0GR73K6DQ",
       "readTime": "45 min",
       "releaseOrder": 2,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Kaja is starving. Not for food — for something the spreadsheets can't measure.",
+        "When a corporate “Paint & Wine” evening promises a professional life model, Kaja sees a chance to break free from the gray monotony of office life. Together with her boldest friend Nora, she signs up — expecting awkward colleagues and cheap wine.",
+        "What she gets is Leo. Tall, bronze-skinned, and devastatingly present. As charcoal meets paper, glances become weapons, and the line between art and desire dissolves completely.",
+        "But while Kaja and Nora believe they're running the game, someone else has been watching. Someone who chose the model. Chose the players. Chose everything.",
+        "And she's already planning the next act."
+      ],
+      "excerpt": [
+        "Tuesday. The day the week truly dies, strangled between Monday’s brutal start and the distant hope of Friday. The air in the office tasted of recirculated nothing and weak, lukewarm coffee. Outside the window, a merciless August rain lashed the facade of the building next door, and the gray-speckled partitions in our open-plan landscape seemed to inch closer together with every passing hour.",
+        "I stared at the screen. Spreadsheets stretched toward an infinite horizon of conditional formatting, a digital desert of numbers representing sales targets and budget variances. I was good at this. Too good. I could make the numbers dance, make them sing, make them tell a story of growth and profit. But my own story was a spreadsheet where every cell was filled with the same gray value.",
+        "I felt a hunger — not in my stomach, but deeper. A dull, aching hunger for something that couldn’t be measured in percentages.",
+        "A ping. Not from a colleague, but from the collective abyss we called HR. Subject line: Get Creative! Paint & Wine for all employees!",
+        "I was about to drag the email straight to the digital trash when Nora leaned over my partition. Her hair was gathered in its usual loose knot at the nape of her neck, but a couple of dark curls had escaped and danced along her jawline. She had that look. The kind that could start a fire in a wet room.",
+        "“Did you see it?” she asked, her voice a low, conspiratorial hum.",
+        "“An invitation to spill red wine on white canvases while we pretend to be artists? I think I’ll pass.”",
+        "Nora smiled. It wasn’t an ordinary smile; it was a smile that knew something I hadn’t yet understood. She pointed at my screen with a lacquered nail.",
+        "“Read the fine print, Kaja.”",
+        "I scrolled past the platitudes about “team-building” and “creative expression.” And there, under the program for the evening, it said: “Tonight’s theme: Life Drawing for beginners, with a professional model.”",
+        "The word hung in the air between us. Life drawing.",
+        "Nora drew the word out, savored it as if it were a piece of dark, forbidden chocolate. “Think of the possibilities,” she said. “For… inspiration.”",
+        "The hunger in me stirred. It lifted its head. Woke. Nora and I had played these games before, in small ways. A gaze held too long with a bartender. An ambiguous comment to a confident salesman at a conference. Small, silent hunts where the trophy was the certainty that we could. That we had the power to disturb someone’s peace just by existing. But this was different. This was a formal invitation to stare. To study. To objectify.",
+        "“A professional model,” I said, testing the weight of the words. “It’s probably a sixty-year-old man with worn sandals and a sad look.”",
+        "“Or not,” Nora whispered. “HR hired a new, young event coordinator. One who apparently has… good taste.”",
+        "And there it was. The bait. The small possibility that this could be more than an awkward evening with colleagues. It could be a scene. A theater. And we could be the leads.",
+        "“Oh my God, how fun!”",
+        "The voice came from behind us, bright and pearly. Lene from marketing stood there, tablet in one hand and coffee cup in the other. Her hair was perfect, her blouse was perfect, her smile was perfect. She was always in the right place at the right time.",
+        "“I overheard you,” she said. “Life drawing! You have to sign up! One has to seize the chance to be a bit… artistic.”",
+        "She winked at us, a quick, comradely wink. “I’ve already signed up. The more, the merrier, right?”"
+      ],
+      "excerptNote": "A short excerpt from the beginning of the story.",
+      "excerptWordCount": 609,
+      "pairing": "M/F",
+      "tropes": [
+        "power play",
+        "art",
+        "seduction"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "the-fitting-room",
+        "mad"
+      ],
+      "seriesIndex": 1,
+      "seriesTotal": 2
     },
     {
       "slug": "the-bus-ride",
@@ -516,7 +1023,41 @@
       "readTime": "20 min",
       "releaseOrder": 1,
       "badgeRemovedComment": "Removed: Amazon no longer shows a #1 Bestseller badge. Restore only with current evidence.",
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Two strangers. One bus. No words spoken — just a slow, deliberate escalation that neither of them has the decency to stop.",
+        "He lives in code: clean, logical structures where everything has a cause and an effect. She is neither clean nor logical. What begins as an accidental touch on a shared armrest becomes a silent negotiation, played out one stop at a time — in full view of a bus full of strangers who see nothing.",
+        "A tense, explicit short story about anonymity, permission, and how far two people can go without saying a single word. For adult readers 18+."
+      ],
+      "excerpt": [
+        "It was 7:13 on a gray Thursday morning in August. The damp air settled like a clammy blanket over the small group of commuters waiting at the bus stop along the main road. It was the same group as always. The same tired faces, the same routines. And in the middle of this predictable grayness, there she stood.",
+        "Maja.",
+        "I didn’t know her name was Maja. To me, she was simply “her.” For three years, we had shared this morning ritual. I knew she always positioned herself at the far left of the bus shelter. I knew she drank coffee from a red travel mug. I knew she had a tiny, almost invisible scar above her left eyebrow that only appeared when the light hit at a certain angle.",
+        "I had spent those three years inventing a life for her. She was an artist, perhaps, or worked in something creative. She had a laugh that was deep and genuine. She loved the sea and old books. In my fantasies, she was everything my own routine existence as a software developer was not. She was color in a world of gray.",
+        "At work, I lived in code. Clean, logical structures where everything had a cause and an effect, where bugs could be traced and fixed. But her — her I couldn’t debug. She was a variable I never had access to, a process running parallel to my own without us ever sharing data."
+      ],
+      "excerptNote": "A short excerpt from the beginning of the story.",
+      "excerptWordCount": 242,
+      "pairing": "M/F",
+      "tropes": [
+        "stranger encounter",
+        "public setting",
+        "slow burn",
+        "voyeurism"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "flight-sk4481",
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "the-night-shift",
@@ -537,7 +1078,17 @@
       ],
       "status": "free",
       "readTime": "45 min",
-      "releaseOrder": 4
+      "releaseOrder": 4,
+      "pairing": "M/F",
+      "tropes": [
+        "power play",
+        "psychological",
+        "dark",
+        "medical"
+      ],
+      "nextRead": [
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "the-beach",
@@ -554,7 +1105,15 @@
         "stranger encounter"
       ],
       "status": "free",
-      "releaseOrder": 4
+      "releaseOrder": 4,
+      "pairing": "M/F",
+      "tropes": [
+        "slow burn",
+        "stranger encounter"
+      ],
+      "nextRead": [
+        "the-bus-ride"
+      ]
     },
     {
       "slug": "the-key",
@@ -573,7 +1132,16 @@
         "power play"
       ],
       "status": "free",
-      "releaseOrder": 4
+      "releaseOrder": 4,
+      "tropes": [
+        "voyeurism",
+        "psychological",
+        "dark desire",
+        "power play"
+      ],
+      "nextRead": [
+        "the-night-swim"
+      ]
     },
     {
       "slug": "the-river",
@@ -596,7 +1164,69 @@
       "asin": "B0HCJ73XS1",
       "readTime": "55 min",
       "new": true,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Anna would do anything to cross the water and reach the man she loves. When Carl offers her the crossing in exchange for one night, she says no. Of course she says no.",
+        "But longing is a current. It only pulls one way.",
+        "What follows is a bargain that feels almost logical in the dark — one night, one transaction, no lies — and a stolen weekend of happiness bought at a price no one gets to keep secret in a village this small. Because sound carries four times farther in water. And every truth sunk in silence keeps moving toward land.",
+        "The River is a standalone erotic tragedy about love, loyalty, and the terrible mathematics of desire — told through four voices, and ending with a question you’ll be arguing about long after the last page: who was the worst?"
+      ],
+      "excerpt": [
+        "The August evenings out here were different. The air was sharper, filled with a damp, salt smell off the fjord and the heavy, sweet scent of ripening apples from the old orchard behind the school. The light lasted longer, a slow, golden dusk that refused to let go of the day. It should have been beautiful. To me it was only a reminder of distance.",
+        "I stood at the window of my little room at the folk high school and looked out over the dark, dead-calm water. On the far side, almost invisible in the haze, lay home. Home was where Liam was.",
+        "The fjord wasn’t just water; it was a living, breathing barrier. A river of silence dividing my life here from the life I actually wanted to live. With no ferry crossing, it was as impenetrable as a fortress wall. We were only a few kilometers apart as the crow flies, but in reality we lived in two different worlds, separated until Christmas.",
+        "I was the one who had chosen this. That was the worst part. One year of textile classes and mountain hikes and “finding myself,“ while Liam stayed behind on the other side with the job at his uncle’s firm. It’s only a year, I’d said in May, his hands cradling my face. What’s one year against the rest of our lives?",
+        "I had been twenty-two and immortal. Now I was twenty-two and knew better.",
+        "“You’re standing at the window again.“ Ingrid lay on her bed with a knitting needle in the corner of her mouth, watching me with that look of hers — half teasing, half worried. We’d shared a room for three weeks, and she had already mapped my habits more thoroughly than I liked. ”It’s like living with a lighthouse. You just stand there beaming at the other shore.“",
+        "“I’m looking at the view.“",
+        "“You’re looking at a fjord that doesn’t care.“ She said it kindly. Ingrid was from the north and had a cleaner relationship with sea and distance than mine: things lay where they lay, and longing was something you knitted your way through. ”Come down to the common room tonight. Simen bought a popcorn machine. It’ll be chaos.“",
+        "“Maybe,“ I said, and we both knew that meant no.",
+        "The phone buzzed on the worn windowsill. His face lit up the screen, and a smile I couldn’t control spread across my lips. Ingrid rolled her eyes and went back to her knitting, discreet as always when my voice shifted into the frequency that belonged only to him.",
+        "I took the phone out into the narrow corridor, down the stairs, out into the yard where the evening air stood still between the old wooden buildings.",
+        "“Hey, you,“ I said, trying to keep my voice light.",
+        "“Hey, sweetheart,“ came his deep, warm voice, a sound so familiar it physically hurt. ”What are you doing?“",
+        "“Just looking at you,“ I said. ”Or — I’m looking at the fjord and pretending I’m looking at you.“",
+        "He laughed, a short, sad sound. “I’m doing the same thing. Standing on the veranda. I can almost see the lights from your school.“",
+        "We were quiet for a moment, both caught in the same impossible longing. I could hear his evenings in the background — a gust of wind in the veranda railing, a gull, the faint creak of the stairs I knew as well as my own breath. Sounds from a life going on without me, a few kilometers and a whole world away.",
+        "“I miss you so damn much, Anna,“ he said quietly, all the lightness gone from his voice. ”I don’t recognize my own bed anymore. It’s too big. Too cold.“",
+        "“Don’t say that,“ I whispered, feeling the familiar lump in my throat. ”You’ll just make me cry again.“",
+        "“Okay, okay,“ he said. ”Something else. Tell me what you’re wearing.“",
+        "I smiled through the tears. This was our game, our way of keeping intimacy alive across the water.",
+        "“Nothing,“ I said. ”I just got out of the shower.“",
+        "I heard the sharp intake of his breath at the other end. “Don’t mess with me, Anna.“",
+        "“I’m not messing with you,“ I said, letting my voice drop lower, more teasing. ”I’m standing here in just a towel. And I think I’m about to lose it.“",
+        "“God,“ he groaned. ”You’re going to kill me. Do you know what I’d do if I were there right now?“",
+        "“Tell me,“ I said, and closed my eyes.",
+        "And he told me. In detail. He described how he would take the towel from me, how he would lift me up and carry me to the bed. How his hands would explore every centimeter of my skin, how his mouth would follow. His words were like a physical touch, and I felt my body answer, a deep, aching pulse low in my belly. I stood alone in a dark schoolyard in a strange village, wet from a voice in a phone.",
+        "“And when you’re so wet you can’t think anymore,“ he finished, his voice hoarse and desperate, ”then I’ll finally—“",
+        "“Don’t,“ I cut him off, opening my eyes. ”Don’t say it. Save it for when I see you.“",
+        "The silence that followed was charged with an almost unbearable, unresolved tension.",
+        "“Christmas is too far away, Anna,“ he said at last. ”I can’t take it.“",
+        "“I know,“ I whispered, looking out at the dark, endless water. ”I know.“",
+        "When we hung up, I stayed in the yard until the cold crept through my sweater. The feeling of missing him had become physical pain. It was no longer just a wish. It was a desperate, primal need."
+      ],
+      "excerptNote": "A short excerpt from chapter one — The Silence Between Shores.",
+      "excerptWordCount": 942,
+      "pairing": "M/F",
+      "tropes": [
+        "dark",
+        "psychological",
+        "deception",
+        "slow burn"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "shadow-play",
+        "black-book-1-the-wildcat"
+      ]
     },
     {
       "slug": "black-book-2-the-game",
@@ -622,7 +1252,33 @@
       "releaseOrder": 17,
       "asin": "B0HBFZCB5L",
       "new": true,
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Sven knows exactly who Kristina is. Both of her. The angel from the lecture hall — and the wildcat from the masked night she doesn't know he shared.",
+        "Armed with her deepest secret, he starts a dangerous game: planting tiny, impossible hints, touches she almost remembers, words she's heard before in the dark. Under Markus's cynical mentorship, he even starts a black book of his own — a clinical study of the woman he loves.",
+        "But secrets built on stolen knowledge always come due. When the truth detonates, Kristina must decide what he is: a monster, a nothing — or the only man alive who has ever seen all of her.",
+        "Her answer changes everything."
+      ],
+      "pairing": "M/F",
+      "tropes": [
+        "obsession",
+        "psychological",
+        "dark"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "black-book-3-the-exploration"
+      ],
+      "seriesIndex": 2,
+      "seriesTotal": 5
     },
     {
       "slug": "black-book-3-the-exploration",
@@ -647,7 +1303,32 @@
       "price": "$2.99",
       "releaseOrder": 18,
       "asin": "B0HBQ82WWT",
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Sven and Kristina are no longer teacher and student, hunter and prey. They are partners — with their own black book to fill.",
+        "A friendly competition with Markus becomes the engine of a season of firsts: a stranger seduced by total honesty on a dance floor. Kristina's first night with a woman — filmed, with everyone's blessing, for a private audience of one. A viewing that turns jealousy into fuel.",
+        "But every open door leads to another. And when Markus lays a riding crop on the table, the trio faces the one frontier none of them knows how to cross.",
+        "Pleasure was the easy part."
+      ],
+      "pairing": "M/F",
+      "tropes": [
+        "voyeurism",
+        "exploration"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "black-book-4-the-contract"
+      ],
+      "seriesIndex": 3,
+      "seriesTotal": 5
     },
     {
       "slug": "black-book-4-the-contract",
@@ -672,7 +1353,34 @@
       "price": "$2.99",
       "releaseOrder": 19,
       "asin": "B0H9X57P1D",
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "A riding crop on a table. Two eager amateurs. One disastrous first attempt.",
+        "When Sven and Kristina realize that desire alone can't teach them the language of pain, Markus makes a call — to Helena, a professional Domme with a gaze like an X-ray and rules that are not negotiable. She demands what none of them expected: a contract. Fantasies spoken aloud. Safewords. Aftercare. Total honesty.",
+        "Scene by scene, Helena dismantles them — Sven's terror of losing control, Kristina's astonishing discovery on the edge between hurt and bliss, and Markus's polished mask, which begins to crack in ways no one is prepared for.",
+        "Then, one night, the sacred word is ignored. And everything the contract was built to protect is suddenly in play.",
+        "This story portrays negotiated, risk-aware kink — and the consequences of violating it."
+      ],
+      "tropes": [
+        "BDSM",
+        "contract",
+        "trust",
+        "psychological"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "black-book-5-queens-gambit"
+      ],
+      "seriesIndex": 4,
+      "seriesTotal": 5
     },
     {
       "slug": "black-book-5-queens-gambit",
@@ -697,7 +1405,37 @@
       "price": "$2.99",
       "releaseOrder": 20,
       "asin": "B0HBQCJR9P",
-      "kindleUnlimited": true
+      "kindleUnlimited": true,
+      "blurb": [
+        "Three people. Two black books. A silence where no one dares to move — until an envelope with no stamp arrives at the door.",
+        "The Chamber: the oldest private house in the country, where consent is liturgy and masks are law. Helena's invitation admits all three of them — including Markus, who was once refused. Inside, Kristina finally sees her oldest fantasy made real: bound, blindfolded, on a stage, before a hundred eyes.",
+        "She asks the house for one scene. One condition: the man who touches her will be Sven or Markus — and she must not know which.",
+        "One of them will stand behind her in the dark with everything he has. The other will watch from the front row. And when, at the height of it all, she says a single name out loud, the game that began with a masked night two years ago will finally be decided.",
+        "The queen has been playing longer than either of them knows.",
+        "Book five of The Black Book series — the checkmate."
+      ],
+      "tropes": [
+        "masks",
+        "club",
+        "psychological",
+        "dark"
+      ],
+      "subscription": true,
+      "purchaseOptions": [
+        {
+          "store": "amazon",
+          "format": "ebook",
+          "active": true,
+          "directSaleEligible": false
+        }
+      ],
+      "nextRead": [
+        "shadow-play",
+        "the-reflection",
+        "seven-nights"
+      ],
+      "seriesIndex": 5,
+      "seriesTotal": 5
     },
     {
       "slug": "seven-nights",
@@ -718,7 +1456,87 @@
       "status": "coming",
       "price": "$4.99",
       "readTime": "4 hr",
-      "releaseOrder": 21
+      "releaseOrder": 21,
+      "blurb": [
+        "When the power is cut and the eviction notice slides through the door, Anna Lindvik has run out of everyone to call — except Erik, the rich, patient friend she has known for a decade.",
+        "His offer is simple, and obscene: two hundred thousand dollars for one week of her life. Seven strangers. Seven nights. One each, filmed, reviewed, and approved by him.",
+        "She tells herself it’s just a transaction. A way out. She has no idea she has become the lead in a private theatre — or that the man who actually loves her has been living two floors below her the whole time.",
+        "As the week unspools, Anna discovers something no contract accounted for: her own hunger, her own power, and exactly where her limits stand. But Erik has planned every night, every step toward the seventh — the one he kept for himself. And the closer Anna comes to freedom, the clearer it becomes that some men don’t stop owning you when the contract ends.",
+        "They start there."
+      ],
+      "excerpt": [
+        "Ten days earlier. Monday, 8:05 a.m.",
+        "The heat of the water was a lie, but it was a lie Anna willingly let herself be seduced by.",
+        "Here, in the small, steam-filled world behind the shower wall of frosted glass, there were no window envelopes. No phone that could ring. No numbers. She let the jets drum against her shoulders and neck, felt them loosen knots she hadn’t known she had, and followed the familiar motions with the soap—down her arm, across her stomach, over the soft, heavy weight of her breast. She looked down at herself through the steam.",
+        "Her body was a weapon she had never learned to use. It wasn’t vanity; it was an observation she had made many times, matter-of-factly, the way you note that a piano stands untuned in a corner. Soft curves, firm lines, skin ivory-white except for the dark nipples that drew tight and hardened under her soapy hand, entirely on their own, as if they belonged to someone with fewer worries. A faint flush rose from her chest. Desire always lay smoldering somewhere in her, low and patient, like embers under ash. It was just that lust had become a luxury item. And she could not afford luxuries. Strictly speaking, she could not afford the soap.",
+        "One more minute. One more minute of escape, then she would get out and be an adult.",
+        "Reality came twenty seconds early.",
+        "A click. Small, almost inaudible, somewhere inside the walls—the sound of a relay letting go. Then the steady hum of the ceiling fan died. And then, in a fraction of a second, the water went from hot embrace to punishment.",
+        "Ice-cold.",
+        "She gasped, a sharp, involuntary drag of air, and stumbled backward against the tiles. The cold was merciless; it seized her around the ribcage and squeezed, and her body reacted ahead of thought: back to the wall, arms crossed over her chest, her nipples now two sharp, aching points for an entirely different reason than a moment before. She stood there heaving for breath while the cold water ran over her feet and down the drain.",
+        "The electricity.",
+        "They had actually done it.",
+        "She turned off the tap with a trembling hand. The silence that followed was total, and it was not a peaceful silence. It was a dead silence. The refrigerator, which always stood muttering to itself out in the kitchen, said nothing. The router wasn’t blinking. The sound of nothing. The sound of being cut off.",
+        "She took the thinnest, most threadbare towel—the two good ones were in the laundry basket, and the washing machine cost money—and went out into the apartment. The cold out there was the raw, damp kind, the kind that settles into the walls when the radiators have stood cold for weeks and August can no longer keep pretending to be summer in the mornings. She stood in the middle of the floor with the towel tight around her and dripping hair, and looked at the kitchen counter.",
+        "The evidence lay stacked where it had lain for two weeks. A pile of window envelopes, sorted in the order she could bear them: at the bottom the ones she had opened, in the middle the ones she knew the contents of, on top the one letter she hadn’t touched. She didn’t need to open it. The red print glowed through the plastic window like something infected: COLLECTION NOTICE. RISK OF DISCONNECTION.",
+        "It was no longer a risk. It was a fact. It was standing in the shower, freezing.",
+        "She sank onto the kitchen chair and began to count. It was an old habit, from when she was little and her father drove too fast on the county road: when it’s unbearable, count something. She counted the envelopes. Eleven. She counted the days until the rent came due again. Four. She counted the months she was behind. Three. She counted the number, the big one, the one that lay beneath all the other numbers like a dark cellar beneath a house, the number that had Thomas’s face and Thomas’s voice—it’s just bridge financing, Anna, three months, tops—and that had grown fatter on interest every single night for two years while he lay by a pool in Málaga and she learned which numbers the collection agencies called from.",
+        "She stopped counting before she reached the end. Reaching the end never helped.",
+        "The phone buzzed against the countertop. 54 percent battery, and no way to charge it. She looked at the screen and felt her stomach sink: Mom.",
+        "It was Monday. Her mother called on Wednesdays. Always Wednesdays, after dinner, when electricity was cheapest—Judith was of a generation that thought that way, that had never owned anything she hadn’t saved up for first. Anna let it buzz twice more, arranged her face into its Monday setting, and answered.",
+        "“Hi, Mom.”"
+      ],
+      "excerptNote": "A short excerpt from chapter one — Rock Bottom.",
+      "excerptWordCount": 808,
+      "pairing": "M/F",
+      "tropes": [
+        "novel",
+        "dark",
+        "psychological",
+        "power play"
+      ],
+      "nextRead": [
+        "black-book-1-the-wildcat"
+      ],
+      "launchStatus": "coming",
+      "arcInvite": true
+    }
+  ],
+  "linksFeatured": [
+    "black-book-1-the-wildcat",
+    "the-night-shift",
+    "seven-nights"
+  ],
+  "freeStoryNext": {
+    "the-night-shift": "black-book-1-the-wildcat",
+    "the-beach": "the-bus-ride",
+    "the-key": "the-night-swim"
+  },
+  "freeStoryNextComment": "Default paid recommendation at the end of each free story. Change the slug and rebuild. Confirm these mappings with the author.",
+  "promotion": null,
+  "promotionComment": "Optional. Example: {\"slug\":\"black-book-1-the-wildcat\",\"type\":\"free\",\"label\":\"Free on Amazon for a limited time\",\"start\":\"2027-02-01T00:00:00-05:00\",\"end\":\"2027-02-03T23:59:59-05:00\"}. Leave null when no promotion is running.",
+  "collections": [
+    {
+      "slug": "short-erotic-stories",
+      "title": "Short Erotic Stories",
+      "seoTitle": "Short Erotic Stories You Can Finish Tonight",
+      "seoDesc": "Short erotic stories by Samuel M. Gray with a confirmed reading time under 30 minutes. Dark, psychological fiction for adults.",
+      "intro": [
+        "These are the shortest paid and free stories in the catalogue: each one has a confirmed reading time under 30 minutes.",
+        "They are complete in one sitting. Start with a free story if you want to try the writing first, or with a $0.99 story if you already know you want a short paid read."
+      ],
+      "maxReadMinutes": 30
+    },
+    {
+      "slug": "ff-erotic-stories",
+      "title": "F/F Erotic Stories",
+      "seoTitle": "F/F Erotic Stories by Samuel M. Gray",
+      "seoDesc": "F/F erotic stories by Samuel M. Gray, including The Dare and My First Brazilian. Dark, psychological fiction for adults.",
+      "intro": [
+        "These stories centre two women. The Dare opens a trilogy built on escalating dares and a secret only one of them knows. My First Brazilian is a standalone about a first crossing of a professional line.",
+        "The Black Book also includes F/F scenes later in the series, but those books are not listed here because the series as a whole is M/F."
+      ],
+      "pairing": "FF"
     }
   ]
 }

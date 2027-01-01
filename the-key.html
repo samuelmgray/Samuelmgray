@@ -234,7 +234,7 @@
     }
     .story-body p {
       color: var(--light-gray);
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       margin-bottom: 1.4rem;
       line-height: 1.9;
     }
@@ -439,6 +439,12 @@
       color:var(--gold, #c9a961); background:transparent}
     .ku-btn:hover,.buy-btn-ku:hover{background:var(--gold, #c9a961); color:#0a0a0a}
 
+  
+    .signup{border:1px solid rgba(201,168,76,.22); padding:1.2rem; margin:1.4rem 0; text-align:left}
+    .signup h2{font-size:1.3rem; color:var(--gold); margin:0 0 .6rem}
+    .signup-consent,.signup-kicker{color:var(--mid-gray); font-size:.9rem}
+    .next-paid{margin:0 0 1.2rem}
+    .story-body p{font-size:1.15rem}
   </style>
   <meta property="og:site_name" content="Samuel M. Gray">
   <script type="application/ld+json">
@@ -463,20 +469,22 @@
 <body>
 
   <!-- ===== AGE GATE ===== -->
-  <div class="age-gate" id="ageGate">
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
     <div class="age-gate-box">
-      <h2>Age Verification</h2>
+      <h2 id="ageGateTitle">Age Verification</h2>
       <div class="divider-sm"></div>
-      <p>This story contains explicit content intended for adults only. By continuing, you confirm that you are at least 18 years of age.</p>
+      <p>This site contains mature content intended for adults only. By continuing, you confirm that you are at least 18 years of age.</p>
+      <p class="age-dest" id="ageGateDest"></p>
       <div class="age-gate-buttons">
-        <button class="btn-enter" onclick="enterSite()">I Am 18+</button>
-        <button class="btn-leave" onclick="leaveSite()">Leave</button>
+        <button class="btn-enter" type="button" onclick="enterSite()">I Am 18+</button>
+        <button class="btn-leave" type="button" onclick="leaveSite()">Leave</button>
       </div>
     </div>
   </div>
+  </div>
 
   <!-- ===== NAV ===== -->
-                <nav class="nav">
+  <nav class="nav">
     <a href="index.html" class="nav-logo"><img src="assets/images/Logo/SMG_logo_transparent.png" alt="Samuel M. Gray" class="nav-logo-img" width="120" height="120"></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
@@ -603,8 +611,8 @@
     <div class="scene-break">* * *</div>
 
     <div class="mid-story-cta">
-      <p>Enjoying the story? Subscribe and get another one free &mdash; an exclusive novella only for subscribers.</p>
-      <a href="https://www.samuelmgray.com/index.html#newsletter">Get Your Free Story</a>
+      <p>If this is working for you, the next paid story is The Night Swim.</p>
+      <a href="the-night-swim.html">The Night Swim</a>
     </div>
 
     <p>It changed the evening she came home early.</p>
@@ -781,42 +789,34 @@
 
   </div>
 
-  <!-- ===== END CTA — NEWSLETTER ===== -->
-  <div class="story-end">
-    <p>If this kept you reading, there's more. Subscribe and get an exclusive novella &mdash; <em>The Night Shift: Maria's Perspective</em> &mdash; free, only for subscribers.</p>
-    <a href="index.html#newsletter" class="story-end-cta">Subscribe &amp; Get Your Free Story</a>
-  </div>
-
-  <!-- ===== CONFESSIONS CTA ===== -->
-  <div class="story-end" style="border-top:none; padding-top:0;">
-    <h3>Your Turn</h3>
-    <p>Everyone carries a story they'll never tell out loud. The ones that haunt me most become stories.</p>
-    <a href="index.html#confessions" class="story-end-cta">Send Your Confession</a>
-    <p style="margin-top:1.5rem;color:var(--mid-gray);">More free stories: <a href="the-beach.html" style="color:var(--gold);">The Beach</a> &middot; <a href="the-night-shift.html" style="color:var(--gold);">The Night Shift</a></p>
+  <!-- BUILD:FREE-END -->
+  <div class="story-end" id="storyEnd">
+    
+        <div class="next-paid">
+      <p class="kicker">Read next</p>
+      <h3>The Night Swim</h3>
+      <p>Some games are played in silence.</p>
+      <p><a href="the-night-swim.html">See The Night Swim</a>
+       · <a href='https://www.amazon.com/dp/B0H9JJDZM5' target='_blank' rel='noopener' data-book='the-night-swim' data-placement='free-story-end'>Buy on Amazon — $2.99</a></p>
+    </div>
+        <div class="signup" data-signup-location="free-story">
+      <p class="signup-kicker">Newsletter</p>
+      <h2>Get The Night Shift: Maria's Perspective</h2>
+      <p>Subscribe and receive <em>The Night Shift: Maria's Perspective</em>, an exclusive story for subscribers. The three free stories on this site stay free to read without an email address.</p>
+      <div class="ml-embedded" data-form="0yEjb2"></div>
+      <p class="signup-consent">By subscribing you agree to receive the newsletter. You can unsubscribe at any time. See the <a href="privacy.html">privacy notice</a>. After you submit, check your email to confirm the subscription if a confirmation message is sent.</p>
+    </div>
+    <p>More free stories: <a href="the-night-shift.html">The Night Shift</a> · <a href="the-beach.html">The Beach</a> · <a href="the-key.html">The Key</a></p>
     <a href="books.html" class="back-link">&larr; Explore the Library</a>
   </div>
+  <!-- /BUILD:FREE-END -->
 
-  <!-- ===== BOOK RECOMMENDATIONS ===== -->
-  <div class="book-recs">
-    <h3>More dark stories:</h3>
-    <div class="book-recs-grid">
-      <a href="the-night-shift.html" class="book-rec-card">
-        <img src="assets/images/covers/web/the-night-shift.jpg" alt="The Night Shift" loading="lazy">
-        <span>The Night Shift &middot; Free</span>
-      </a>
-      <a href="https://www.amazon.com/dp/B0GR73K6DQ" target="_blank" rel="noopener" class="book-rec-card">
-        <img src="assets/images/covers/web/posed-the-bait.jpg" alt="Posed: The Bait" loading="lazy">
-        <span>Posed: The Bait</span>
-      </a>
-      <a href="https://www.amazon.com/dp/B0GRPV79R3" target="_blank" rel="noopener" class="book-rec-card">
-        <img src="assets/images/covers/web/the-forbidden-touch.jpg" alt="The Forbidden Touch" loading="lazy">
-        <span>The Forbidden Touch</span>
-      </a>
-    </div>
-  </div>
+  
+
+  
 
   <!-- ===== FOOTER ===== -->
-                <footer class="footer">
+  <footer class="footer">
     <p class="footer-name">Samuel M. Gray</p>
     <nav class="footer-nav" aria-label="Footer">
       <a href="index.html">Home</a>
@@ -827,6 +827,8 @@
       <a href="index.html#newsletter">Newsletter</a>
       <a href="index.html#about">About</a>
       <a href="index.html#contact">Contact</a>
+      <a href="links.html">Links</a>
+      <a href="faq.html">FAQ</a>
       <a href="privacy.html">Privacy</a>
     </nav>
     <p class="footer-social"><a href="https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW" target="_blank" rel="noopener">Amazon author page</a>
@@ -838,33 +840,44 @@
   <script>
     // Age gate
     function enterSite() {
-      document.getElementById('ageGate').classList.add('hidden');
-      sessionStorage.setItem('ageVerified', 'true');
+      var g = document.getElementById('ageGate');
+      if (g) g.classList.add('hidden');
       document.body.style.overflow = '';
-    }
-    function leaveSite() { window.location.href = 'https://google.com'; }
-    (function() {
-      if (sessionStorage.getItem('ageVerified') === 'true') {
-        document.getElementById('ageGate').classList.add('hidden');
-      } else {
-        document.body.style.overflow = 'hidden';
+      try {
+        var days = (window.SMG && window.SMG.ageGateDays) || 30;
+        localStorage.setItem('smgAgeOk', JSON.stringify({ until: Date.now() + days * 86400000 }));
+      } catch (err) {
+        try { sessionStorage.setItem('ageVerified', 'true'); } catch (e2) {}
       }
+    }
+    function leaveSite() { window.location.href = 'https://www.google.com'; }
+    (function() {
+      var g = document.getElementById('ageGate');
+      if (!g) return;
+      var ok = false;
+      try {
+        var raw = localStorage.getItem('smgAgeOk');
+        if (raw) { var data = JSON.parse(raw); ok = data && data.until && Date.now() < data.until; }
+      } catch (err) {
+        try { ok = sessionStorage.getItem('ageVerified') === 'true'; } catch (e2) {}
+      }
+      if (ok) g.classList.add('hidden');
+      else document.body.style.overflow = 'hidden';
     })();
-
-    // Mobile menu
+// Mobile menu
     function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
   </script>
 
   <!-- Vercel Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
-
   <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
-      if (!a) return;
-      try { window.va('event', { name: 'amazon_outbound', data: { href: a.href } }); } catch (err) {}
-    });
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2145692');
   </script>
+  <script>window.SMG = {"ageGateDays": 30, "bookSlugs": []};</script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

@@ -29,6 +29,29 @@ from site_chrome import (  # noqa: E402
     footer_html,
     nav_html,
 )
+from catalog_lib import (  # noqa: E402
+    next_reads,
+    pairing_of,
+    signup_html,
+    sub_full,
+    sub_name,
+    sub_note,
+    subscription_on,
+    tropes_of,
+    validate,
+)
+from page_builders import (  # noqa: E402
+    build_book_page,
+    build_collection_page,
+    build_faq_page,
+    build_gift_page,
+    build_go_page,
+    build_links_page,
+    build_next_page,
+    build_series_page,
+    collection_books,
+    write_backmatter_reference,
+)
 
 MOOD_PILLS = ["power play", "dare", "escalation", "slow burn", "dark", "voyeurism", "BDSM",
               "psychological", "stranger encounter", "public setting", "masks", "deception"]
@@ -87,10 +110,9 @@ def ribbons(b):
 def cta_row(b):
     if b["status"] == "live":
         ku = ""
-        if b.get("kindleUnlimited"):
-            ku = (f'<a href="{amazon(b)}" target="_blank" rel="noopener" class="book-read-link ghost">'
-                  f'Kindle Unlimited</a>')
-        return (f'<a href="{amazon(b)}" target="_blank" rel="noopener" class="book-amazon-link">Buy on Amazon — {b["price"]}</a>'
+        if subscription_on(b):
+            ku = f'<span class="free-story-label">{esc(sub_name(load()))}</span>'
+        return (f'<a href="{amazon(b)}" target="_blank" rel="noopener" class="book-amazon-link" data-book="{esc(b["slug"])}" data-placement="card">Buy on Amazon — {b["price"]}</a>'
                 f'{ku}'
                 f'<a href="{page(b)}" class="book-read-link ghost">Details</a>')
     if b["status"] == "free":
@@ -108,6 +130,11 @@ def meta_line(b):
         bits.append(b["price"])
     if b.get("readTime"):
         bits.append(f'{b["readTime"]} read')
+    pairing = pairing_of(b)
+    if pairing:
+        bits.append(pairing)
+    if b.get("status") == "live" and subscription_on(b):
+        bits.append(sub_name(load()))
     return " · ".join(bits)
 
 
@@ -739,31 +766,67 @@ def newest_live(data):
     return max(live, key=lambda b: b["releaseOrder"]) if live else None
 
 
+def build_hero_copy(data):
+    slugmap = by_slug(data)
+    featured = data["featured"]
+    main = slugmap[featured["main"]]
+    free = slugmap[featured.get("freeStory", "the-night-shift")]
+    standalone = slugmap[featured.get("standalone", "flight-sk4481")]
+    series_mode = featured.get("heroMode") == "series"
+    heading = "Start The Black Book" if series_mode else esc(main.get("shortTitle", main["title"]))
+    sub = ("A complete five-book series." if series_mode
+           else esc(main.get("tagline", "")))
+    primary = ""
+    if main.get("asin") and main["status"] == "live":
+        primary = (f'<a class="btn" href="{amazon(main)}" target="_blank" rel="noopener" '
+                   f'data-book="{esc(main["slug"])}" data-placement="hero">'
+                   f'Read {esc(main.get("shortTitle", main["title"]))} on Amazon — {esc(main.get("price", ""))}</a>')
+    elif main["status"] == "coming":
+        primary = f'<a class="btn" href="{page(main)}">Seven Nights — coming soon</a>'
+    subline = f'<p class="hero-subnote">{esc(sub_note(data))}</p>' if subscription_on(main) else ""
+    return f'''        <div>
+          <p class="eyebrow hero-eyebrow">Dark erotic fiction and psychological thrillers for adults.</p>
+          <h1>{heading}</h1>
+          <p class="hero-tagline">The darkest labyrinths of the human psyche. {sub}</p>
+          <div class="hero-ctas">
+            {primary}
+            <a class="btn btn-quiet" href="{page(free)}">Read a free story — no signup</a>
+          </div>
+          {subline}
+          <p class="hero-alt">Want one standalone story? <a href="{page(standalone)}">{esc(standalone["title"])}</a> is {esc(standalone.get("price", ""))}. Or see <a href="start-here.html">where to start</a>.</p>
+        </div>'''
+
+
 def build_hero_book(data):
-    """Den utvalgte boken, plassert i heroen slik at et cover ligger over folden."""
-    b = by_slug(data)[data["featured"]["main"]]
-    newest = newest_live(data)
-    # «Newest» only when this featured title is actually the latest live release.
-    label = "The newest descent" if newest and newest["slug"] == b["slug"] else "Featured"
-    bits = [b["genre"].split("·")[0].strip()]
-    if b.get("readTime"):
-        bits.append(b["readTime"])
-    meta = " &middot; ".join(esc(x) for x in bits)
-    price = f' &middot; <b>{esc(b["price"])}</b>' if b.get("price") else ""
+    """Homepage hero offer. Series mode shows The Black Book with The Wildcat largest."""
+    slugmap = by_slug(data)
+    featured = data["featured"]
+    b = slugmap[featured["main"]]
+    series_mode = featured.get("heroMode") == "series"
+    covers = ""
+    if series_mode:
+        members = sorted(
+            [x for x in data["books"] if x.get("series", {}).get("name") == featured.get("heroSeries", "The Black Book")],
+            key=lambda x: x.get("seriesIndex") or x["releaseOrder"],
+        )
+        thumbs = []
+        for i, m in enumerate(members):
+            cls = "hero-series-cover lead" if i == 0 else "hero-series-cover"
+            prio = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+            thumbs.append(
+                f'<a href="{page(m)}"><img class="{cls}" src="{cover(m)}" alt="{esc(m["title"])} cover" '
+                f'width="800" height="1280" {prio} decoding="async"></a>'
+            )
+        covers = '<div class="hero-series-covers">' + "".join(thumbs) + "</div>"
     buy = ""
     if b.get("asin"):
         buy = (f'<p class="hero-book-ctas">'
-               f'<a class="btn" href="{amazon(b)}" target="_blank" rel="noopener">Buy on Amazon'
-               f'{(" — " + esc(b["price"])) if b.get("price") else ""}</a>')
-        if b.get("kindleUnlimited"):
-            buy += (f' <a class="btn btn-quiet" href="{amazon(b)}" target="_blank" rel="noopener">'
-                    f'Read free with Kindle Unlimited</a>')
-        buy += f' <a class="btn btn-quiet" href="{page(b)}">Details</a></p>'
-    newest_note = ""
-    if newest and newest["slug"] != b["slug"]:
-        newest_note = (f'<p class="hero-book-line">Newest release: '
-                       f'<a href="{page(newest)}">{esc(newest.get("shortTitle", newest["title"]))}</a></p>')
-    # Hero-coveret er sidens LCP-element: aldri lazy, og hent det tidlig.
+               f'<a class="btn" href="{amazon(b)}" target="_blank" rel="noopener" data-book="{esc(b["slug"])}" data-placement="hero">'
+               f'Read {esc(b.get("shortTitle", b["title"]))} on Amazon'
+               f'{(" — " + esc(b["price"])) if b.get("price") else ""}</a>'
+               f' <a class="btn btn-quiet" href="{page(b)}">Details</a></p>')
+        if subscription_on(b):
+            buy += f'<p class="hero-book-line">{esc(sub_note(data))}</p>'
     return f'''        <div class="hero-book">
           <a href="{page(b)}">
             <div class="hero-book-frame">
@@ -771,14 +834,14 @@ def build_hero_book(data):
                    width="800" height="1280" fetchpriority="high" decoding="async">
             </div>
             <div class="hero-book-meta">
-              <span class="hero-book-label">{label}</span>
+              <span class="hero-book-label">{"Complete series" if series_mode else "Featured"}</span>
               <h2 class="hero-book-title">{esc(b.get("shortTitle", b["title"]))}</h2>
               <p class="hero-book-hook">&ldquo;{esc(b["tagline"])}&rdquo;</p>
-              <p class="hero-book-line">{meta}{price}</p>
+              <p class="hero-book-line">{esc(b.get("price", ""))}{(" · " + esc(sub_name(data))) if subscription_on(b) else ""}</p>
             </div>
           </a>
+          {covers}
           {buy}
-          {newest_note}
         </div>'''
 
 
@@ -897,13 +960,13 @@ def build_shelf(data):
         else:
             kind = "Free" if b["status"] == "free" else b["genre"].split("·")[0].strip()
             base = esc(kind) + (f' &middot; <b>{esc(b["price"])}</b>' if b.get("price") else "")
-            cta = "Read the excerpt &rarr;"
+            cta = "Details &rarr;"
 
         buy = ""
         if b.get("asin") and b["status"] == "live":
-            buy = (f'<p class="card-buy"><a href="{amazon(b)}" target="_blank" rel="noopener">Buy on Amazon</a>')
-            if b.get("kindleUnlimited"):
-                buy += (f'<a href="{amazon(b)}" target="_blank" rel="noopener">Kindle Unlimited</a>')
+            buy = (f'<p class="card-buy"><a href="{amazon(b)}" target="_blank" rel="noopener" data-book="{esc(b["slug"])}" data-placement="card">Buy on Amazon — {esc(b.get("price",""))}</a>')
+            if subscription_on(b):
+                buy += f'<span>{esc(sub_name(data))}</span>'
             buy += "</p>"
         cards.append(f'''          <div class="card">
             <a href="{page(b)}">
@@ -918,8 +981,9 @@ def build_shelf(data):
             </div>
             <div class="card-base">
               <h3 class="card-title">{esc(b.get("shortTitle", b["title"]))}</h3>
-              <p class="card-price">{base}</p>
+              <p class="card-price">{base}{(" · " + esc(pairing_of(b))) if pairing_of(b) else ""}{(" · " + esc(b["readTime"])) if b.get("readTime") else ""}</p>
               <p class="card-touch">&ldquo;{esc(b["tagline"])}&rdquo;</p>
+              <p class="card-desc">{esc(b.get("desc",""))}</p>
             </div>
             </a>
             {buy}
@@ -966,7 +1030,7 @@ def build_ladder(data):
     first_price = first.get("price", "")
     others = [sc for sc in data["seriesCards"] if sc["name"] != name]
     other_links = "\n".join(
-        f'          <a href="{sc["url"]}">{esc(sc["name"])} &mdash; {sc["books"]} books &rarr;</a>'
+        f'          <a href="{sc["url"]}">{esc(sc["name"])} &mdash; reading order &rarr;</a>'
         for sc in others
     )
 
@@ -983,7 +1047,7 @@ def build_ladder(data):
           <p class="ladder-cta">
             <a class="btn" href="{amazon(first) if first.get("asin") else page(first)}"{" target=\"_blank\" rel=\"noopener\"" if first.get("asin") else ""}>Buy Book One on Amazon{(" &mdash; " + esc(first_price)) if first_price else ""}</a>
             <a class="btn btn-quiet" href="{page(first)}">Book One details</a>
-            {('<a class="btn btn-quiet" href="' + amazon(first) + '" target="_blank" rel="noopener">Read free with Kindle Unlimited</a>') if first.get("kindleUnlimited") else ""}
+            {('<span class="hero-book-line">' + esc(sub_note(data)) + '</span>') if subscription_on(first) else ""}
           </p>
 
           <div class="ladder-more">
@@ -1179,8 +1243,13 @@ def build_sitemap(data, today):
         if f.exists():
             urls.append((f"{SITE}/{theme_page(d)}", today, "monthly", "0.8"))
 
-    for extra, prio in [("start-here.html", "0.9"), ("the-black-book.html", "0.7"),
-                        ("privacy.html", "0.3")]:
+    extras = [("start-here.html", "0.9"), ("the-black-book.html", "0.7"),
+              ("the-dare-trilogy.html", "0.7"), ("posed-series.html", "0.7"),
+              ("links.html", "0.6"), ("faq.html", "0.5"), ("gift.html", "0.5"),
+              ("privacy.html", "0.3")]
+    for coll in data.get("collections") or []:
+        extras.append((f'{coll["slug"]}.html', "0.6"))
+    for extra, prio in extras:
         f = DEPLOY / extra
         if f.exists():
             mtime = datetime.date.fromtimestamp(f.stat().st_mtime).isoformat()
@@ -1215,7 +1284,13 @@ def build_theme_page(data, door, today):
     name = _h.unescape(door["name"])
     tags = door["tags"]
     books = [b for b in data["books"] if any(t in b["tags"] for t in tags)]
-    books.sort(key=lambda b: (b["status"] == "coming", -b["releaseOrder"]))
+    books.sort(key=lambda b: (
+        b["status"] == "coming",
+        0 if b.get("seriesIndex") == 1 or b.get("price") == "$0.99" or b["status"] == "free" else 1,
+        -b["releaseOrder"],
+    ))
+    lead = next((b for b in books if b["status"] != "coming"), None)
+    free_related = next((b for b in books if b["status"] == "free"), None)
     url = f"{SITE}/{theme_page(door)}"
 
     cards = []
@@ -1406,6 +1481,8 @@ def build_theme_page(data, door, today):
       <h1>{esc(name)}</h1>
       <div class="intro">
           {intro_html}
+          {f'<p><strong>Start with this one:</strong> <a href="{page(lead)}">{esc(lead["title"])}</a> — {esc(lead.get("tagline",""))}</p>' if lead else ""}
+          {f'<p>Related free story: <a href="{page(free_related)}">{esc(free_related["title"])}</a>.</p>' if free_related else ""}
       </div>
     </div>
   </header>
@@ -1523,10 +1600,16 @@ def build_start_here(data, today):
     # strippet bort. Samme innhold speiles i FAQPage-schemaet nedenfor.
     faq_pairs = [
         ("Which story should I read first?",
-         "Read <a href=\"the-night-shift.html\">The Night Shift</a>. It is a complete dark "
-         "erotic novella, it is free on this site, and it needs no signup. If you would "
-         "rather buy, <a href=\"the-bus-ride.html\">The Bus Ride</a> is $0.99 and is the "
-         "story the whole catalogue grew out of."),
+         "Start <a href=\"the-black-book.html\">The Black Book</a> with "
+         "<a href=\"black-book-1-the-wildcat.html\">The Wildcat</a>, the $0.99 series opener. "
+         "If you want to try the writing first, <a href=\"the-night-shift.html\">The Night Shift</a> "
+         "is a complete novella, free on this site, with no signup."),
+        (f"What is {sub_full(data)}?",
+         f"{sub_name(data)} is Amazon’s monthly reading subscription, formerly called "
+         f"{data.get('site', {}).get('subscriptionFormerName', 'Kindle Unlimited')}. "
+         "Enrolled books can be read with the subscription, or bought as ebooks to keep. "
+         "Amazon shows any trial eligibility to the reader. "
+         "<a href=\"faq.html\">More about reading and buying</a>."),
         ("Do the stories need to be read in order?",
          f"Mostly no. {word(n_stand)} of the stories and novellas are complete standalones "
          "and can be read in any order. Only three series have a required order, and they "
@@ -1591,7 +1674,7 @@ def build_start_here(data, today):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Where to Start — Reading Order | Samuel M. Gray</title>
-  <meta name="description" content="New to Samuel M. Gray? Start with a free novella, or the $0.99 entry points. Plus the correct reading order for every series: The Black Book, Posed and The Dare Trilogy.">
+  <meta name="description" content="New to Samuel M. Gray? Start The Black Book with The Wildcat, or read a free story. Plus the correct reading order for every series.">
   <meta name="author" content="Samuel M. Gray">
   <meta property="og:title" content="Where to Start — Reading Order | Samuel M. Gray">
   <meta property="og:description" content="Where to begin, and the reading order for every series.">
@@ -1640,6 +1723,8 @@ def build_start_here(data, today):
       text-wrap:balance}}
     .lede{{max-width:62ch; color:#CFC9BC; margin:0}}
     .lede strong{{color:var(--paper); font-weight:400}}
+    .choice-row{{display:flex; flex-wrap:wrap; gap:.7rem; margin:1.4rem 0 0}}
+    .choice-row a{{border:1px solid rgba(201,168,76,.35); padding:.7rem 1rem; color:var(--gold); min-height:44px}}
 
     .eyebrow{{font-size:.7rem; letter-spacing:.34em; text-transform:uppercase;
       color:var(--gold); margin:0 0 .8rem}}
@@ -1715,10 +1800,15 @@ def build_start_here(data, today):
       <h1>Where to Start</h1>
       <p class="lede"><strong>Most of these stories are standalones, so you can start
       anywhere.</strong> {word(n_stand)} of them are complete in themselves. Only the three
-      series need to be read in order, and those orders are listed further down. If you want
-      a single recommendation: read <a href="the-night-shift.html"
-      style="color:var(--gold)">The Night Shift</a> &mdash; it is a full novella, it is free,
-      and it asks nothing of you.</p>
+      series need to be read in order. If you want a single recommendation: start
+      <a href="the-black-book.html" style="color:var(--gold)">The Black Book</a> with
+      <a href="black-book-1-the-wildcat.html" style="color:var(--gold)">The Wildcat</a>, $0.99.</p>
+      <div class="choice-row">
+        <a href="the-black-book.html">Want a complete series?</a>
+        <a href="the-bus-ride.html">Want one short story tonight?</a>
+        <a href="the-night-shift.html">Want to try something free?</a>
+        <a href="the-dare.html">Looking for F/F stories?</a>
+      </div>
     </div>
   </header>
 
@@ -1797,6 +1887,15 @@ def build_vercel_json(data):
         if f"{stem}.html" not in pages:
             redirects.append({"source": f"/{stem}",
                               "destination": f"/index.html#{anchor}", "permanent": True})
+
+    # Nested campaign and back-matter pages
+    for folder in ("go", "next"):
+        for p in sorted((DEPLOY / folder).glob("*.html")):
+            redirects.append({
+                "source": f"/{folder}/{p.stem}",
+                "destination": f"/{folder}/{p.name}",
+                "permanent": False,
+            })
 
     doc = {
         "$schema": "https://openapi.vercel.sh/vercel.json",
@@ -1887,6 +1986,8 @@ def build_llms_txt(data):
     out += ["## Key pages", "",
             f"- [Where to start + reading order for every series]({SITE}/start-here.html)",
             f"- [The Library (full catalogue — browse by mood, pairing and type)]({SITE}/books.html)",
+            f"- [Social links page]({SITE}/links.html)",
+            f"- [Reading and buying FAQ, including {sub_full(data)}]({SITE}/faq.html)",
             f"- [Newsletter signup (free exclusive novella for subscribers)]({SITE}/index.html#newsletter)",
             f"- [Anonymous confessions (reader-submitted story ideas)]({SITE}/index.html#confessions)",
             f"- [Privacy]({SITE}/privacy.html)",
@@ -1912,9 +2013,115 @@ def inject(html, marker, content):
     return pattern.sub(start + "\n" + content + "\n" + end, html)
 
 
+def patch_free_story(data, book):
+    path = DEPLOY / page(book)
+    html = path.read_text(encoding="utf-8")
+    slugmap = by_slug(data)
+    rec_slug = (data.get("freeStoryNext") or {}).get(book["slug"]) or (book.get("nextRead") or [None])[0]
+    rec = slugmap.get(rec_slug) if rec_slug else None
+    if rec:
+        mid = f'''    <div class="mid-story-cta">
+      <p>If this is working for you, the next paid story is {esc(rec["title"])}.</p>
+      <a href="{page(rec)}">{esc(rec["title"])}</a>
+    </div>'''
+        html = re.sub(r'[ \t]*<div class="mid-story-cta">.*?</div>', mid, html, count=1, flags=re.DOTALL)
+        rec_block = f'''    <div class="next-paid">
+      <p class="kicker">Read next</p>
+      <h3>{esc(rec["title"])}</h3>
+      <p>{esc(rec.get("tagline", ""))}</p>
+      <p><a href="{page(rec)}">See {esc(rec["title"])}</a>
+      {(" · <a href='" + amazon(rec) + "' target='_blank' rel='noopener' data-book='" + rec["slug"] + "' data-placement='free-story-end'>Buy on Amazon — " + esc(rec.get("price","")) + "</a>") if rec.get("asin") else ""}</p>
+    </div>'''
+    else:
+        rec_block = ""
+    gift = esc(data.get("site", {}).get("newsletterGift", "an exclusive story"))
+    newsletter_first = book["slug"] == "the-night-shift"
+    signup = signup_html(data, "free-story")
+    end = f'''  <!-- BUILD:FREE-END -->
+  <div class="story-end" id="storyEnd">
+    {"<h3>There's another side to this story.</h3>" if newsletter_first else ""}
+    {signup if newsletter_first else rec_block}
+    {rec_block if newsletter_first else signup}
+    <p>More free stories: <a href="the-night-shift.html">The Night Shift</a> · <a href="the-beach.html">The Beach</a> · <a href="the-key.html">The Key</a></p>
+    <a href="books.html" class="back-link">&larr; Explore the Library</a>
+  </div>
+  <!-- /BUILD:FREE-END -->'''
+    if "<!-- BUILD:FREE-END -->" in html:
+        html = re.sub(
+            r"[ \t]*<!-- BUILD:FREE-END -->.*?<!-- /BUILD:FREE-END -->",
+            end,
+            html,
+            count=1,
+            flags=re.DOTALL,
+        )
+    else:
+        html = re.sub(
+            r'(?:  <!-- ===== END CTA.*?===== -->\s*)?<div class="story-end"[^>]*>.*?(?=\s*(?:<!-- ===== FOOTER ===== -->|<footer))',
+            end + "\n\n  ",
+            html,
+            count=1,
+            flags=re.DOTALL,
+        )
+    if ".signup{" not in html:
+        html = html.replace("</style>", """
+    .signup{border:1px solid rgba(201,168,76,.22); padding:1.2rem; margin:1.4rem 0; text-align:left}
+    .signup h2{font-size:1.3rem; color:var(--gold); margin:0 0 .6rem}
+    .signup-consent,.signup-kicker{color:var(--mid-gray); font-size:.9rem}
+    .next-paid{margin:0 0 1.2rem}
+    .story-body p{font-size:1.15rem}
+  </style>""", 1)
+    html = re.sub(r'\s*<div class="book-recs">.*?</div>\s*</div>', "\n", html, count=1, flags=re.DOTALL)
+    html = re.sub(r'\s*<!-- ===== CONFESSIONS CTA ===== -->\s*<div class="story-end"[^>]*>.*?</div>', "", html, count=1, flags=re.DOTALL)
+    if "assets.mailerlite.com/js/universal.js" not in html:
+        html = html.replace("</body>", '''  <script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2145692');
+  </script>
+</body>''')
+    html = html.replace("html { scroll-behavior: smooth; font-size: 16px; }", "html { scroll-behavior: smooth; font-size: 19px; }")
+    html = html.replace(".story-body p {\n      color: var(--light-gray);\n      font-size: 1.05rem;",
+                        ".story-body p {\n      color: var(--light-gray);\n      font-size: 1.15rem;")
+    path.write_text(html, encoding="utf-8")
+
+
+def generate_phase2_pages(data):
+    (DEPLOY / "go").mkdir(exist_ok=True)
+    (DEPLOY / "next").mkdir(exist_ok=True)
+    for book in data["books"]:
+        if book["status"] in ("live", "coming"):
+            (DEPLOY / page(book)).write_text(build_book_page(data, book), encoding="utf-8")
+        (DEPLOY / "go" / page(book)).write_text(build_go_page(data, book), encoding="utf-8")
+        if book["status"] != "coming":
+            (DEPLOY / "next" / page(book)).write_text(build_next_page(data, book), encoding="utf-8")
+    for card in data["seriesCards"]:
+        filename, html = build_series_page(data, card)
+        (DEPLOY / filename).write_text(html, encoding="utf-8")
+    (DEPLOY / "links.html").write_text(build_links_page(data), encoding="utf-8")
+    (DEPLOY / "gift.html").write_text(build_gift_page(data), encoding="utf-8")
+    (DEPLOY / "faq.html").write_text(build_faq_page(data), encoding="utf-8")
+    for coll in data.get("collections") or []:
+        built = build_collection_page(data, coll)
+        stale = DEPLOY / f'{coll["slug"]}.html'
+        if not built:
+            print(f"  hopper over samling {coll['slug']} — færre enn tre bøker")
+            if stale.exists():
+                stale.unlink()
+            continue
+        filename, html = built
+        (DEPLOY / filename).write_text(html, encoding="utf-8")
+    write_backmatter_reference(data, DEPLOY)
+    for book in data["books"]:
+        if book["status"] == "free":
+            patch_free_story(data, book)
+
+
 def main():
     global AMAZON_QUERY
     data = load()
+    validate(data)
     AMAZON_QUERY = data.get("site", {}).get("amazonQuery", "")
 
     books_html = build_books_html(data)
@@ -1925,6 +2132,7 @@ def main():
     html = index_path.read_text(encoding="utf-8")
     regions = {
         "BOOKS-JSONLD": build_jsonld(data),
+        "HERO-COPY": build_hero_copy(data),
         "HERO-BOOK": build_hero_book(data),
         "DOORS": build_doors(data),
         "SHELF": build_shelf(data),
@@ -1948,6 +2156,9 @@ def main():
 
     (DEPLOY / "start-here.html").write_text(build_start_here(data, today), encoding="utf-8")
     print("start-here.html skrevet")
+
+    generate_phase2_pages(data)
+    print("phase 2 pages written: books, series, links, go/, next/, gift, faq")
 
     apply_chrome_to_site(DEPLOY, data)
     print("felles nav/footer/SEO-chrome påført alle HTML-sider")

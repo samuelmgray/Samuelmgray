@@ -32,8 +32,23 @@
       "permanent": true
     },
     {
+      "source": "/faq",
+      "destination": "/faq.html",
+      "permanent": true
+    },
+    {
       "source": "/flight-sk4481",
       "destination": "/flight-sk4481.html",
+      "permanent": true
+    },
+    {
+      "source": "/gift",
+      "destination": "/gift.html",
+      "permanent": true
+    },
+    {
+      "source": "/links",
+      "destination": "/links.html",
       "permanent": true
     },
     {
@@ -44,6 +59,11 @@
     {
       "source": "/my-first-brazilian",
       "destination": "/my-first-brazilian.html",
+      "permanent": true
+    },
+    {
+      "source": "/posed-series",
+      "destination": "/posed-series.html",
       "permanent": true
     },
     {
@@ -117,6 +137,11 @@
       "permanent": true
     },
     {
+      "source": "/the-dare-trilogy",
+      "destination": "/the-dare-trilogy.html",
+      "permanent": true
+    },
+    {
       "source": "/the-dare",
       "destination": "/the-dare.html",
       "permanent": true
@@ -185,6 +210,231 @@
       "source": "/contact",
       "destination": "/index.html#contact",
       "permanent": true
+    },
+    {
+      "source": "/go/black-book-1-the-wildcat",
+      "destination": "/go/black-book-1-the-wildcat.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/black-book-2-the-game",
+      "destination": "/go/black-book-2-the-game.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/black-book-3-the-exploration",
+      "destination": "/go/black-book-3-the-exploration.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/black-book-4-the-contract",
+      "destination": "/go/black-book-4-the-contract.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/black-book-5-queens-gambit",
+      "destination": "/go/black-book-5-queens-gambit.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/flight-sk4481",
+      "destination": "/go/flight-sk4481.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/mad",
+      "destination": "/go/mad.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/my-first-brazilian",
+      "destination": "/go/my-first-brazilian.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/posed-the-bait",
+      "destination": "/go/posed-the-bait.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/seven-nights",
+      "destination": "/go/seven-nights.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/shadow-play",
+      "destination": "/go/shadow-play.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-beach",
+      "destination": "/go/the-beach.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-bus-ride",
+      "destination": "/go/the-bus-ride.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-dare",
+      "destination": "/go/the-dare.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-fitting-room",
+      "destination": "/go/the-fitting-room.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-forbidden-touch",
+      "destination": "/go/the-forbidden-touch.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-guest",
+      "destination": "/go/the-guest.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-key",
+      "destination": "/go/the-key.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-monkey-game",
+      "destination": "/go/the-monkey-game.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-night-shift",
+      "destination": "/go/the-night-shift.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-night-swim",
+      "destination": "/go/the-night-swim.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-reflection",
+      "destination": "/go/the-reflection.html",
+      "permanent": false
+    },
+    {
+      "source": "/go/the-river",
+      "destination": "/go/the-river.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/black-book-1-the-wildcat",
+      "destination": "/next/black-book-1-the-wildcat.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/black-book-2-the-game",
+      "destination": "/next/black-book-2-the-game.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/black-book-3-the-exploration",
+      "destination": "/next/black-book-3-the-exploration.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/black-book-4-the-contract",
+      "destination": "/next/black-book-4-the-contract.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/black-book-5-queens-gambit",
+      "destination": "/next/black-book-5-queens-gambit.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/flight-sk4481",
+      "destination": "/next/flight-sk4481.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/mad",
+      "destination": "/next/mad.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/my-first-brazilian",
+      "destination": "/next/my-first-brazilian.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/posed-the-bait",
+      "destination": "/next/posed-the-bait.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/shadow-play",
+      "destination": "/next/shadow-play.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-beach",
+      "destination": "/next/the-beach.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-bus-ride",
+      "destination": "/next/the-bus-ride.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-dare",
+      "destination": "/next/the-dare.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-fitting-room",
+      "destination": "/next/the-fitting-room.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-forbidden-touch",
+      "destination": "/next/the-forbidden-touch.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-guest",
+      "destination": "/next/the-guest.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-key",
+      "destination": "/next/the-key.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-monkey-game",
+      "destination": "/next/the-monkey-game.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-night-shift",
+      "destination": "/next/the-night-shift.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-night-swim",
+      "destination": "/next/the-night-swim.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-reflection",
+      "destination": "/next/the-reflection.html",
+      "permanent": false
+    },
+    {
+      "source": "/next/the-river",
+      "destination": "/next/the-river.html",
+      "permanent": false
     }
   ],
   "headers": [
