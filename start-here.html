@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Where to Start — Reading Order | Samuel M. Gray</title>
-  <meta name="description" content="New to Samuel M. Gray? Start with a free novella, or the $0.99 entry points. Plus the correct reading order for every series: The Black Book, Posed and The Dare Trilogy.">
+  <meta name="description" content="New to Samuel M. Gray? Start The Black Book with The Wildcat, or read a free story. Plus the correct reading order for every series.">
   <meta name="author" content="Samuel M. Gray">
   <meta property="og:title" content="Where to Start — Reading Order | Samuel M. Gray">
   <meta property="og:description" content="Where to begin, and the reading order for every series.">
@@ -50,7 +50,15 @@
         "name": "Which story should I read first?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Read The Night Shift. It is a complete dark erotic novella, it is free on this site, and it needs no signup. If you would rather buy, The Bus Ride is $0.99 and is the story the whole catalogue grew out of."
+          "text": "Start The Black Book with The Wildcat, the $0.99 series opener. If you want to try the writing first, The Night Shift is a complete novella, free on this site, with no signup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Kindle+ (formerly Kindle Unlimited)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kindle+ is Amazon’s monthly reading subscription, formerly called Kindle Unlimited. Enrolled books can be read with the subscription, or bought as ebooks to keep. Amazon shows any trial eligibility to the reader. More about reading and buying."
         }
       },
       {
@@ -136,6 +144,8 @@
       text-wrap:balance}
     .lede{max-width:62ch; color:#CFC9BC; margin:0}
     .lede strong{color:var(--paper); font-weight:400}
+    .choice-row{display:flex; flex-wrap:wrap; gap:.7rem; margin:1.4rem 0 0}
+    .choice-row a{border:1px solid rgba(201,168,76,.35); padding:.7rem 1rem; color:var(--gold); min-height:44px}
 
     .eyebrow{font-size:.7rem; letter-spacing:.34em; text-transform:uppercase;
       color:var(--gold); margin:0 0 .8rem}
@@ -211,6 +221,19 @@
     .ku-btn:hover,.buy-btn-ku:hover{background:var(--gold, #c9a961); color:#0a0a0a}
 
   
+    .age-gate{position:fixed; inset:0; z-index:10000; background:rgba(10,10,10,.97);
+      display:flex; align-items:center; justify-content:center; padding:2rem}
+    .age-gate.hidden{opacity:0; visibility:hidden; pointer-events:none}
+    .age-gate-box{max-width:430px; text-align:center}
+    .age-gate-box h2{font-family:var(--display, var(--serif)); font-weight:500; margin:0 0 1rem}
+    .age-gate-box p{color:var(--mid-gray, var(--smoke, #888)); margin:0 0 1.6rem}
+    .age-gate-buttons{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap}
+    .age-gate-buttons button{font-family:var(--serif); letter-spacing:.14em; text-transform:uppercase;
+      font-size:.72rem; padding:.7rem 1.2rem; background:transparent; border:1px solid var(--gold, #c9a961);
+      color:var(--gold, #c9a961); cursor:pointer}
+    .age-gate-buttons .btn-leave{border-color:rgba(232,228,218,.22); color:var(--mid-gray, #888)}
+
+  
     .nav{position:sticky; top:0; z-index:1000; display:flex; align-items:center; justify-content:space-between;
       padding:1rem clamp(1.2rem,4vw,3rem); background:rgba(10,10,11,.94); border-bottom:1px solid rgba(201,168,76,.16)}
     .nav-logo-img,.logo{height:28px; width:auto; opacity:.9}
@@ -227,37 +250,25 @@
       .hamburger{display:flex}
     }
 
-  
-    .age-gate{position:fixed; inset:0; z-index:10000; background:rgba(10,10,10,.97);
-      display:flex; align-items:center; justify-content:center; padding:2rem}
-    .age-gate.hidden{opacity:0; visibility:hidden; pointer-events:none}
-    .age-gate-box{max-width:430px; text-align:center}
-    .age-gate-box h2{font-family:var(--display, var(--serif)); font-weight:500; margin:0 0 1rem}
-    .age-gate-box p{color:var(--mid-gray, var(--smoke, #888)); margin:0 0 1.6rem}
-    .age-gate-buttons{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap}
-    .age-gate-buttons button{font-family:var(--serif); letter-spacing:.14em; text-transform:uppercase;
-      font-size:.72rem; padding:.7rem 1.2rem; background:transparent; border:1px solid var(--gold, #c9a961);
-      color:var(--gold, #c9a961); cursor:pointer}
-    .age-gate-buttons .btn-leave{border-color:rgba(232,228,218,.22); color:var(--mid-gray, #888)}
-
   </style>
   <meta property="og:site_name" content="Samuel M. Gray">
 </head>
 <body>
-  <div class="age-gate" id="ageGate">
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
     <div class="age-gate-box">
-      <h2>Age Verification</h2>
+      <h2 id="ageGateTitle">Age Verification</h2>
       <div class="divider-sm"></div>
       <p>This site contains mature content intended for adults only. By continuing, you confirm that you are at least 18 years of age.</p>
+      <p class="age-dest" id="ageGateDest"></p>
       <div class="age-gate-buttons">
-        <button class="btn-enter" onclick="enterSite()">I Am 18+</button>
-        <button class="btn-leave" onclick="leaveSite()">Leave</button>
+        <button class="btn-enter" type="button" onclick="enterSite()">I Am 18+</button>
+        <button class="btn-leave" type="button" onclick="leaveSite()">Leave</button>
       </div>
     </div>
   </div>
 
 
-    <nav class="nav">
+  <nav class="nav">
     <a href="index.html" class="nav-logo"><img src="assets/images/Logo/SMG_logo_transparent.png" alt="Samuel M. Gray" class="nav-logo-img" width="120" height="120"></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
@@ -277,10 +288,15 @@
       <h1>Where to Start</h1>
       <p class="lede"><strong>Most of these stories are standalones, so you can start
       anywhere.</strong> Fifteen of them are complete in themselves. Only the three
-      series need to be read in order, and those orders are listed further down. If you want
-      a single recommendation: read <a href="the-night-shift.html"
-      style="color:var(--gold)">The Night Shift</a> &mdash; it is a full novella, it is free,
-      and it asks nothing of you.</p>
+      series need to be read in order. If you want a single recommendation: start
+      <a href="the-black-book.html" style="color:var(--gold)">The Black Book</a> with
+      <a href="black-book-1-the-wildcat.html" style="color:var(--gold)">The Wildcat</a>, $0.99.</p>
+      <div class="choice-row">
+        <a href="the-black-book.html">Want a complete series?</a>
+        <a href="the-bus-ride.html">Want one short story tonight?</a>
+        <a href="the-night-shift.html">Want to try something free?</a>
+        <a href="the-dare.html">Looking for F/F stories?</a>
+      </div>
     </div>
   </header>
 
@@ -451,7 +467,11 @@
       <div class="faq">
         <details>
           <summary>Which story should I read first?</summary>
-          <div class="faq-a"><p>Read <a href="the-night-shift.html">The Night Shift</a>. It is a complete dark erotic novella, it is free on this site, and it needs no signup. If you would rather buy, <a href="the-bus-ride.html">The Bus Ride</a> is $0.99 and is the story the whole catalogue grew out of.</p></div>
+          <div class="faq-a"><p>Start <a href="the-black-book.html">The Black Book</a> with <a href="black-book-1-the-wildcat.html">The Wildcat</a>, the $0.99 series opener. If you want to try the writing first, <a href="the-night-shift.html">The Night Shift</a> is a complete novella, free on this site, with no signup.</p></div>
+        </details>
+        <details>
+          <summary>What is Kindle+ (formerly Kindle Unlimited)?</summary>
+          <div class="faq-a"><p>Kindle+ is Amazon’s monthly reading subscription, formerly called Kindle Unlimited. Enrolled books can be read with the subscription, or bought as ebooks to keep. Amazon shows any trial eligibility to the reader. <a href="faq.html">More about reading and buying</a>.</p></div>
         </details>
         <details>
           <summary>Do the stories need to be read in order?</summary>
@@ -473,7 +493,7 @@
     </div>
   </section>
 
-    <footer class="footer">
+  <footer class="footer">
     <p class="footer-name">Samuel M. Gray</p>
     <nav class="footer-nav" aria-label="Footer">
       <a href="index.html">Home</a>
@@ -484,6 +504,8 @@
       <a href="index.html#newsletter">Newsletter</a>
       <a href="index.html#about">About</a>
       <a href="index.html#contact">Contact</a>
+      <a href="links.html">Links</a>
+      <a href="faq.html">FAQ</a>
       <a href="privacy.html">Privacy</a>
     </nav>
     <p class="footer-social"><a href="https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW" target="_blank" rel="noopener">Amazon author page</a>
@@ -492,32 +514,35 @@
     <p class="footer-mature">This site contains mature content intended for readers 18 years and older.</p>
   </footer>
 
-  <!-- Vercel Analytics -->
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
-      if (!a) return;
-      try { window.va('event', { name: 'amazon_outbound', data: { href: a.href } }); } catch (err) {}
-    });
-  </script>
-
 <script>
     function enterSite() {
-      document.getElementById('ageGate').classList.add('hidden');
-      sessionStorage.setItem('ageVerified', 'true');
+      var g = document.getElementById('ageGate');
+      if (g) g.classList.add('hidden');
       document.body.style.overflow = '';
-    }
-    function leaveSite() { window.location.href = 'https://google.com'; }
-    (function() {
-      if (sessionStorage.getItem('ageVerified') === 'true') {
-        var g = document.getElementById('ageGate');
-        if (g) g.classList.add('hidden');
-      } else if (document.getElementById('ageGate')) {
-        document.body.style.overflow = 'hidden';
+      try {
+        var days = (window.SMG && window.SMG.ageGateDays) || 30;
+        localStorage.setItem('smgAgeOk', JSON.stringify({ until: Date.now() + days * 86400000 }));
+      } catch (err) {
+        try { sessionStorage.setItem('ageVerified', 'true'); } catch (e2) {}
       }
+    }
+    function leaveSite() { window.location.href = 'https://www.google.com'; }
+    (function() {
+      var g = document.getElementById('ageGate');
+      if (!g) return;
+      var ok = false;
+      try {
+        var raw = localStorage.getItem('smgAgeOk');
+        if (raw) { var data = JSON.parse(raw); ok = data && data.until && Date.now() < data.until; }
+      } catch (err) {
+        try { ok = sessionStorage.getItem('ageVerified') === 'true'; } catch (e2) {}
+      }
+      if (ok) g.classList.add('hidden');
+      else document.body.style.overflow = 'hidden';
     })();
-function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}</script>
+</script>
+  <script>window.SMG = {"ageGateDays": 30, "bookSlugs": []};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

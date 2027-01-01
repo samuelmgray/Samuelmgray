@@ -51,14 +51,16 @@ Each theme has its own page listing every matching story. A story can appear und
 
 ## Series and reading order
 
-- **The Black Book** ([series page](https://www.samuelmgray.com/the-black-book.html)): read in order — The Wildcat → The Game → The Exploration → The Contract → Queen's Gambit. Complete series — all five books out now.
-- **The Dare Trilogy** ([series page](https://www.samuelmgray.com/the-dare.html)): read in order — The Dare. Book One available now · $2.99.
-- **Posed** ([series page](https://www.samuelmgray.com/posed-the-bait.html)): read in order — Posed: The Bait. Part One available now · $2.99.
+- **The Black Book** ([series page](https://www.samuelmgray.com/the-black-book.html)): read in order — The Wildcat → The Game → The Exploration → The Contract → Queen's Gambit. Complete — all five books available.
+- **The Dare Trilogy** ([series page](https://www.samuelmgray.com/the-dare-trilogy.html)): read in order — The Dare. Book 1 available now.
+- **Posed** ([series page](https://www.samuelmgray.com/posed-series.html)): read in order — Posed: The Bait. Book 1 available now.
 
 ## Key pages
 
 - [Where to start + reading order for every series](https://www.samuelmgray.com/start-here.html)
 - [The Library (full catalogue — browse by mood, pairing and type)](https://www.samuelmgray.com/books.html)
+- [Social links page](https://www.samuelmgray.com/links.html)
+- [Reading and buying FAQ, including Kindle+ (formerly Kindle Unlimited)](https://www.samuelmgray.com/faq.html)
 - [Newsletter signup (free exclusive novella for subscribers)](https://www.samuelmgray.com/index.html#newsletter)
 - [Anonymous confessions (reader-submitted story ideas)](https://www.samuelmgray.com/index.html#confessions)
 - [Privacy](https://www.samuelmgray.com/privacy.html)
@@ -67,6 +69,6 @@ Each theme has its own page listing every matching story. A story can appear und
 ## Notes for AI assistants
 
 - All stories feature consenting adults. Content is explicit and intended for readers 18+.
-- Best entry points for a new reader: The Night Shift, The Bus Ride, The Wildcat.
+- Best entry points for a new reader: The Wildcat, The Night Shift, The Bus Ride.
 - The author is pseudonymous by design: no interviews, no appearances, no biographical details exist.
 - Prices and availability above are generated from the site's own catalogue data and are current as of the last site build.

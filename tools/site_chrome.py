@@ -32,6 +32,8 @@ FOOTER_NAV = [
     ("index.html#newsletter", "Newsletter"),
     ("index.html#about", "About"),
     ("index.html#contact", "Contact"),
+    ("links.html", "Links"),
+    ("faq.html", "FAQ"),
     ("privacy.html", "Privacy"),
 ]
 
@@ -99,14 +101,15 @@ FOOTER_CSS = """
     .ku-btn:hover,.buy-btn-ku:hover{background:var(--gold, #c9a961); color:#0a0a0a}
 """
 
-AGE_GATE = '''  <div class="age-gate" id="ageGate">
+AGE_GATE = '''  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
     <div class="age-gate-box">
-      <h2>Age Verification</h2>
+      <h2 id="ageGateTitle">Age Verification</h2>
       <div class="divider-sm"></div>
       <p>This site contains mature content intended for adults only. By continuing, you confirm that you are at least 18 years of age.</p>
+      <p class="age-dest" id="ageGateDest"></p>
       <div class="age-gate-buttons">
-        <button class="btn-enter" onclick="enterSite()">I Am 18+</button>
-        <button class="btn-leave" onclick="leaveSite()">Leave</button>
+        <button class="btn-enter" type="button" onclick="enterSite()">I Am 18+</button>
+        <button class="btn-leave" type="button" onclick="leaveSite()">Leave</button>
       </div>
     </div>
   </div>
@@ -128,31 +131,35 @@ AGE_GATE_CSS = """
 
 AGE_GATE_JS = """
     function enterSite() {
-      document.getElementById('ageGate').classList.add('hidden');
-      sessionStorage.setItem('ageVerified', 'true');
+      var g = document.getElementById('ageGate');
+      if (g) g.classList.add('hidden');
       document.body.style.overflow = '';
-    }
-    function leaveSite() { window.location.href = 'https://google.com'; }
-    (function() {
-      if (sessionStorage.getItem('ageVerified') === 'true') {
-        var g = document.getElementById('ageGate');
-        if (g) g.classList.add('hidden');
-      } else if (document.getElementById('ageGate')) {
-        document.body.style.overflow = 'hidden';
+      try {
+        var days = (window.SMG && window.SMG.ageGateDays) || 30;
+        localStorage.setItem('smgAgeOk', JSON.stringify({ until: Date.now() + days * 86400000 }));
+      } catch (err) {
+        try { sessionStorage.setItem('ageVerified', 'true'); } catch (e2) {}
       }
+    }
+    function leaveSite() { window.location.href = 'https://www.google.com'; }
+    (function() {
+      var g = document.getElementById('ageGate');
+      if (!g) return;
+      var ok = false;
+      try {
+        var raw = localStorage.getItem('smgAgeOk');
+        if (raw) { var data = JSON.parse(raw); ok = data && data.until && Date.now() < data.until; }
+      } catch (err) {
+        try { ok = sessionStorage.getItem('ageVerified') === 'true'; } catch (e2) {}
+      }
+      if (ok) g.classList.add('hidden');
+      else document.body.style.overflow = 'hidden';
     })();
 """
 
-ANALYTICS = '''  <!-- Vercel Analytics -->
+ANALYTICS = '''  <!-- Vercel Analytics: page views on every plan; custom events need Pro or Enterprise. -->
   <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
-      if (!a) return;
-      try { window.va('event', { name: 'amazon_outbound', data: { href: a.href } }); } catch (err) {}
-    });
-  </script>
+  <script src="assets/js/site.js"></script>
 '''
 
 NAV_CSS_SIMPLE = """
@@ -216,7 +223,7 @@ def ensure_meta(html, page_url, title, description, image):
 def replace_nav(html, active=None, homepage=False):
     new = nav_html(active=active, homepage=homepage)
     html2, n = re.subn(
-        r"<nav\b[^>]*>.*?</nav>",
+        r"[ \t]*<nav\b[^>]*>.*?</nav>",
         new,
         html,
         count=1,
@@ -228,7 +235,7 @@ def replace_nav(html, active=None, homepage=False):
 def replace_footer(html, amazon_author=AMAZON_AUTHOR):
     new = footer_html(amazon_author)
     html2, n = re.subn(
-        r"<footer\b[^>]*>.*?</footer>",
+        r"[ \t]*<footer\b[^>]*>.*?</footer>",
         new,
         html,
         count=1,
@@ -247,23 +254,61 @@ def inject_css(html, css):
     return html.replace("</head>", f"  <style>{css}\n  </style>\n</head>", 1)
 
 
-def ensure_analytics(html):
+def ensure_analytics(html, prefix=""):
+    html = re.sub(
+        r"\s*<script>\s*window\.va = window\.va \|\| function \(\) \{ \(window\.vaq = window\.vaq \|\| \[\]\)\.push\(arguments\); \};\s*"
+        r"document\.addEventListener\('click', function \(e\) \{\s*"
+        r"var a = e\.target\.closest && e\.target\.closest\('a\[href\*=\"amazon.com\"\]'\);\s*"
+        r"if \(!a\) return;\s*"
+        r"try \{ window\.va\('event', \{ name: 'amazon_outbound', data: \{ href: a\.href \} \}\); \} catch \(err\) \{\}\s*"
+        r"\}\);\s*</script>",
+        "",
+        html,
+    )
+    js = f'{prefix}assets/js/site.js'
+    if "window.SMG =" not in html:
+        html = html.replace("</body>", '  <script>window.SMG = {"ageGateDays": 30, "bookSlugs": []};</script>\n</body>', 1)
     if "/_vercel/insights/script.js" not in html:
-        html = html.replace("</body>", ANALYTICS + "\n</body>", 1)
-    elif "amazon_outbound" not in html:
-        html = html.replace(
-            "</body>",
-            """  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
-      if (!a) return;
-      try { window.va('event', { name: 'amazon_outbound', data: { href: a.href } }); } catch (err) {}
-    });
-  </script>
-</body>""",
-            1,
-        )
+        html = html.replace("</body>", '  <script defer src="/_vercel/insights/script.js"></script>\n</body>', 1)
+    if js not in html and "assets/js/site.js" not in html:
+        html = html.replace("</body>", f'  <script src="{js}"></script>\n</body>', 1)
+    return html
+
+
+def replace_age_gate(html):
+    start = html.find('<div class="age-gate"')
+    if start != -1:
+        i = start
+        depth = 0
+        end = None
+        while i < len(html):
+            next_open = html.find("<div", i)
+            next_close = html.find("</div>", i)
+            if next_close == -1:
+                break
+            if next_open != -1 and next_open < next_close:
+                depth += 1
+                i = next_open + 4
+            else:
+                depth -= 1
+                i = next_close + 6
+                if depth == 0:
+                    end = i
+                    break
+        if end:
+            html = html[:start] + AGE_GATE.strip() + html[end:]
+    elif 'id="ageGate"' not in html:
+        html = html.replace("<body>", "<body>\n" + AGE_GATE, 1)
+        html = inject_css(html, AGE_GATE_CSS)
+    html = re.sub(
+        r"function enterSite\(\) \{.*?\}\)\(\);\s*",
+        AGE_GATE_JS.strip() + "\n",
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    if "function enterSite" not in html:
+        html = html.replace("</body>", "<script>" + AGE_GATE_JS + "</script>\n</body>", 1)
     return html
 
 
@@ -297,10 +342,6 @@ def buy_buttons_for(book, query):
         + (f" — {price}" if price else "")
         + "</a>"
     ]
-    if book.get("kindleUnlimited"):
-        bits.append(
-            f'<a href="{url}" class="buy-btn-ku" target="_blank" rel="noopener">Read free with Kindle Unlimited</a>'
-        )
     return "\n          ".join(bits)
 
 
@@ -370,22 +411,24 @@ def patch_book_page(html, book, query, amazon_author):
             html,
             count=1,
         )
-        ku_btn = (
-            f'<a href="{url}" class="buy-btn-ku" target="_blank" rel="noopener">'
-            f'Read free with Kindle Unlimited</a>'
+        html = re.sub(
+            r'\s*<a href="https://www\.amazon\.com/dp/[^"]+" class="buy-btn-ku"[^>]*>Read free with Kindle Unlimited</a>',
+            "",
+            html,
         )
-        if book.get("kindleUnlimited") and "Read free with Kindle Unlimited" not in html:
+        enrolled = book.get("subscription", book.get("kindleUnlimited"))
+        note = (
+            '<p class="sub-note">Read free with Kindle Unlimited, now called Kindle+. '
+            'Included with a Kindle+ subscription. Read in the Kindle app on your phone, or buy the ebook to keep.</p>'
+        )
+        if enrolled and "Included with a Kindle+ subscription" not in html:
             html = html.replace(
                 f'Buy on Amazon — {price}</a>',
-                f'Buy on Amazon — {price}</a>\n          {ku_btn}',
+                f'Buy on Amazon — {price}</a>\n          {note}',
                 1,
             )
-        elif not book.get("kindleUnlimited"):
-            html = re.sub(
-                r'\s*<a href="https://www\.amazon\.com/dp/[^"]+" class="buy-btn-ku"[^>]*>Read free with Kindle Unlimited</a>',
-                "",
-                html,
-            )
+        elif not enrolled:
+            html = re.sub(r'\s*<p class="sub-note">Read free with Kindle Unlimited.*?</p>', "", html)
 
     # Book JSON-LD: ensure offers.url uses the central Amazon helper
     if book.get("asin"):
@@ -462,12 +505,12 @@ def patch_series_page(html, data, query, amazon_author):
     )
     first = next(b for b in data["books"] if b["slug"] == "black-book-1-the-wildcat")
     url = amazon_url(first["asin"], query)
-    if url and "Read free with Kindle Unlimited" not in html:
+    if url and "Included with a Kindle+ subscription" not in html:
         html = html.replace(
             'Start the Series &mdash; $0.99 &rarr;</a>',
             'Start the Series &mdash; $0.99 &rarr;</a>\n'
             f'    <a href="{url}" class="story-end-cta" target="_blank" rel="noopener">Buy on Amazon &mdash; $0.99</a>\n'
-            f'    <a href="{url}" class="back-link" target="_blank" rel="noopener">Read free with Kindle Unlimited</a>',
+            '    <p class="sub-note">Read free with Kindle Unlimited, now called Kindle+. Included with a Kindle+ subscription.</p>',
         )
     html = replace_nav(html, active="Series")
     html = replace_footer(html, amazon_author)
@@ -528,12 +571,14 @@ def privacy_page(amazon_author=AMAZON_AUTHOR):
     p, li{{color:#CFC9BC}}
     {NAV_CSS_SIMPLE}
     {FOOTER_CSS}
+    {AGE_GATE_CSS}
     .footer{{text-align:center; padding:3rem 1.4rem; border-top:1px solid rgba(201,168,76,.14); margin-top:3rem}}
     .footer-name{{letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin:0 0 1rem}}
     .footer-copy, .footer-mature{{color:var(--smoke); font-size:.8rem}}
   </style>
 </head>
 <body>
+{AGE_GATE}
 {nav_html(active=None)}
   <main class="wrap">
     <p class="draft">Draft privacy notice for the site owner to review before relying on it as a final policy.</p>
@@ -544,8 +589,9 @@ def privacy_page(amazon_author=AMAZON_AUTHOR):
     <ul>
       <li><strong>Newsletter.</strong> If you subscribe through the MailerLite form, MailerLite receives the email address you enter, and any other fields the form shows. MailerLite sends the newsletter and the exclusive subscriber novella.</li>
       <li><strong>Confessions.</strong> If you use the confessions form, the site sends the confession text and, if you choose to fill them in, a name and an email address. Those submissions are delivered through Formspree to the author. Confessions may be used as story ideas. Do not include information you do not want stored.</li>
-      <li><strong>Age confirmation.</strong> After you confirm you are 18 or older, the browser stores a session flag in <code>sessionStorage</code> so the age gate does not repeat during that visit. This stays on your device.</li>
-      <li><strong>Hosting analytics.</strong> The site uses Vercel Web Analytics, which records aggregated page views and optional outbound Amazon click events. This setup is used without advertising cookies.</li>
+      <li><strong>Age confirmation.</strong> After you confirm you are 18 or older, the browser stores a flag in <code>localStorage</code> for 30 days so the age gate does not repeat during that period. This stays on your device. If storage is blocked, you can still enter for the current page.</li>
+      <li><strong>Campaign source.</strong> If you arrive with UTM parameters, the browser may keep those lowercase source values in <code>sessionStorage</code> for that visit so Amazon clicks can be counted by source. This is not an advertising cookie.</li>
+      <li><strong>Hosting analytics.</strong> The site uses Vercel Web Analytics, which records aggregated page views without advertising cookies. Custom events for Amazon clicks, age-gate entries, free-story endings and newsletter submits are sent only if the Vercel plan includes custom events. Those events contain a book slug, placement, page path and campaign source. They do not contain email addresses, confession text or other form contents.</li>
     </ul>
 
     <h2>Why</h2>
@@ -557,7 +603,7 @@ def privacy_page(amazon_author=AMAZON_AUTHOR):
       <li>Formspree (confessions form delivery).</li>
       <li>Vercel (hosting and Web Analytics).</li>
     </ul>
-    <p>Amazon processes any purchase or Kindle Unlimited reading after you leave this site. This site does not receive your Amazon account details.</p>
+    <p>Amazon processes any purchase or Kindle+ (formerly Kindle Unlimited) reading after you leave this site. This site does not receive your Amazon account details.</p>
 
     <h2>Legal basis</h2>
     <p>Newsletter signup is based on your consent. You can withdraw that consent at any time. Confession submissions are processed because you chose to send them. Analytics are used for the legitimate interest of running and improving the site.</p>
@@ -577,6 +623,7 @@ def privacy_page(amazon_author=AMAZON_AUTHOR):
       document.getElementById('navLinks').classList.toggle('open');
     }}
   </script>
+  <script>window.SMG = {{"ageGateDays": 30}};</script>
 {ANALYTICS}
 </body>
 </html>
@@ -589,7 +636,9 @@ def apply_chrome_to_site(site_root: Path, data: dict):
     amazon_author = site.get("amazonAuthor", AMAZON_AUTHOR)
     slugmap = {b["slug"]: b for b in data["books"]}
 
-    (site_root / "privacy.html").write_text(privacy_page(amazon_author), encoding="utf-8")
+    privacy = privacy_page(amazon_author)
+    privacy = replace_age_gate(privacy)
+    (site_root / "privacy.html").write_text(privacy, encoding="utf-8")
 
     for path in sorted(site_root.glob("*.html")):
         name = path.name
@@ -602,22 +651,28 @@ def apply_chrome_to_site(site_root: Path, data: dict):
             html = replace_nav(html, homepage=True)
             html = replace_footer(html, amazon_author)
             html = inject_css(html, FOOTER_CSS)
+            html = replace_age_gate(html)
             html = ensure_analytics(html)
             path.write_text(html, encoding="utf-8")
             continue
         if name == "the-black-book.html":
-            html = patch_series_page(html, data, query, amazon_author)
-            path.write_text(html, encoding="utf-8")
+            # Series pages are fully generated in phase 2.
             continue
         slug = name[:-5]
-        if slug in slugmap:
+        if slug in slugmap and slugmap[slug].get("status") == "free":
             html = patch_book_page(html, slugmap[slug], query, amazon_author)
+            html = replace_age_gate(html)
+            html = ensure_analytics(html)
             path.write_text(html, encoding="utf-8")
+            continue
+        if slug in slugmap:
+            # Paid and upcoming book pages are fully generated in phase 2.
             continue
         # generated catalogue / theme / start-here pages
         html = rewrite_amazon_links(html, query)
         html = replace_footer(html, amazon_author)
         html = inject_css(html, FOOTER_CSS)
+        html = replace_age_gate(html)
         html = ensure_analytics(html)
         title_m = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
         desc_m = re.search(r'<meta name="description" content="(.*?)"', html, re.I)

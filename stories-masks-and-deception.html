@@ -49,26 +49,26 @@
         {
           "@type": "ListItem",
           "position": 1,
+          "url": "https://www.samuelmgray.com/black-book-1-the-wildcat.html",
+          "name": "The Wildcat"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "url": "https://www.samuelmgray.com/black-book-5-queens-gambit.html",
           "name": "Queen's Gambit"
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "url": "https://www.samuelmgray.com/the-river.html",
           "name": "The River"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "url": "https://www.samuelmgray.com/shadow-play.html",
           "name": "Shadow Play"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "url": "https://www.samuelmgray.com/black-book-1-the-wildcat.html",
-          "name": "The Wildcat"
         },
         {
           "@type": "ListItem",
@@ -201,6 +201,19 @@
     .ku-btn:hover,.buy-btn-ku:hover{background:var(--gold, #c9a961); color:#0a0a0a}
 
   
+    .age-gate{position:fixed; inset:0; z-index:10000; background:rgba(10,10,10,.97);
+      display:flex; align-items:center; justify-content:center; padding:2rem}
+    .age-gate.hidden{opacity:0; visibility:hidden; pointer-events:none}
+    .age-gate-box{max-width:430px; text-align:center}
+    .age-gate-box h2{font-family:var(--display, var(--serif)); font-weight:500; margin:0 0 1rem}
+    .age-gate-box p{color:var(--mid-gray, var(--smoke, #888)); margin:0 0 1.6rem}
+    .age-gate-buttons{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap}
+    .age-gate-buttons button{font-family:var(--serif); letter-spacing:.14em; text-transform:uppercase;
+      font-size:.72rem; padding:.7rem 1.2rem; background:transparent; border:1px solid var(--gold, #c9a961);
+      color:var(--gold, #c9a961); cursor:pointer}
+    .age-gate-buttons .btn-leave{border-color:rgba(232,228,218,.22); color:var(--mid-gray, #888)}
+
+  
     .nav{position:sticky; top:0; z-index:1000; display:flex; align-items:center; justify-content:space-between;
       padding:1rem clamp(1.2rem,4vw,3rem); background:rgba(10,10,11,.94); border-bottom:1px solid rgba(201,168,76,.16)}
     .nav-logo-img,.logo{height:28px; width:auto; opacity:.9}
@@ -221,8 +234,21 @@
   <meta property="og:site_name" content="Samuel M. Gray">
 </head>
 <body>
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate-box">
+      <h2 id="ageGateTitle">Age Verification</h2>
+      <div class="divider-sm"></div>
+      <p>This site contains mature content intended for adults only. By continuing, you confirm that you are at least 18 years of age.</p>
+      <p class="age-dest" id="ageGateDest"></p>
+      <div class="age-gate-buttons">
+        <button class="btn-enter" type="button" onclick="enterSite()">I Am 18+</button>
+        <button class="btn-leave" type="button" onclick="leaveSite()">Leave</button>
+      </div>
+    </div>
+  </div>
 
-    <nav class="nav">
+
+  <nav class="nav">
     <a href="index.html" class="nav-logo"><img src="assets/images/Logo/SMG_logo_transparent.png" alt="Samuel M. Gray" class="nav-logo-img" width="120" height="120"></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
@@ -243,6 +269,8 @@
       <div class="intro">
           <p>A mask does not hide a person so much as license them. Put one on and you get to find out who you are when nothing you do will be attributed to you afterwards.</p>
           <p>These stories deal in doubles, impersonation and stolen knowledge: two identical faces where one becomes the other, a secret one character can never unknow, a club where names are the only thing not permitted. Somebody is always lying, and the interesting question is never whether they'll be caught — it's how much they're enjoying it.</p>
+          <p><strong>Start with this one:</strong> <a href="black-book-1-the-wildcat.html">The Wildcat</a> — The nice guy just learned the rules of the game.</p>
+          
       </div>
     </div>
   </header>
@@ -252,6 +280,20 @@
   <section class="list">
     <div class="wrap">
       <p class="count">Six stories</p>
+        <a class="t-card" href="black-book-1-the-wildcat.html">
+          <div class="t-cover">
+            <img src="assets/images/covers/web/black-book-1-the-wildcat.jpg" alt="The Wildcat by Samuel M. Gray — book cover"
+                 width="800" height="1280" loading="lazy" decoding="async">
+          </div>
+          <div class="t-body">
+            <h3>The Wildcat</h3>
+            <p class="t-hook">&ldquo;The nice guy just learned the rules of the game.&rdquo;</p>
+            <p class="t-desc">A masked threesome. A hundred conquests. And a secret Sven can never unknow. The series opener — priced to pull you in.</p>
+            <div class="t-tags"><i>masks</i><i>FM</i><i>psychological</i><i>dark</i></div>
+            <p class="t-meta">Erotic Psychological Thriller &middot; $0.99</p>
+            <span class="t-cta">Read the excerpt &rarr;</span>
+          </div>
+        </a>
         <a class="t-card" href="black-book-5-queens-gambit.html">
           <div class="t-cover">
             <img src="assets/images/covers/web/black-book-5-queens-gambit.jpg" alt="Queen's Gambit by Samuel M. Gray — book cover"
@@ -291,20 +333,6 @@
             <p class="t-desc">Four friends in a car at night. A hand that finds his in the dark, half a meter from her sleeping boyfriend. By morning it should have been a mistake — instead, it becomes a game with escalating rules.</p>
             <div class="t-tags"><i>deception</i><i>FM</i><i>slow burn</i><i>psychological</i></div>
             <p class="t-meta">Erotic Novella &middot; 95 min &middot; $3.99</p>
-            <span class="t-cta">Read the excerpt &rarr;</span>
-          </div>
-        </a>
-        <a class="t-card" href="black-book-1-the-wildcat.html">
-          <div class="t-cover">
-            <img src="assets/images/covers/web/black-book-1-the-wildcat.jpg" alt="The Wildcat by Samuel M. Gray — book cover"
-                 width="800" height="1280" loading="lazy" decoding="async">
-          </div>
-          <div class="t-body">
-            <h3>The Wildcat</h3>
-            <p class="t-hook">&ldquo;The nice guy just learned the rules of the game.&rdquo;</p>
-            <p class="t-desc">A masked threesome. A hundred conquests. And a secret Sven can never unknow. The series opener — priced to pull you in.</p>
-            <div class="t-tags"><i>masks</i><i>FM</i><i>psychological</i><i>dark</i></div>
-            <p class="t-meta">Erotic Psychological Thriller &middot; $0.99</p>
             <span class="t-cta">Read the excerpt &rarr;</span>
           </div>
         </a>
@@ -354,7 +382,7 @@
     </div>
   </section>
 
-    <footer class="footer">
+  <footer class="footer">
     <p class="footer-name">Samuel M. Gray</p>
     <nav class="footer-nav" aria-label="Footer">
       <a href="index.html">Home</a>
@@ -365,6 +393,8 @@
       <a href="index.html#newsletter">Newsletter</a>
       <a href="index.html#about">About</a>
       <a href="index.html#contact">Contact</a>
+      <a href="links.html">Links</a>
+      <a href="faq.html">FAQ</a>
       <a href="privacy.html">Privacy</a>
     </nav>
     <p class="footer-social"><a href="https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW" target="_blank" rel="noopener">Amazon author page</a>
@@ -373,17 +403,36 @@
     <p class="footer-mature">This site contains mature content intended for readers 18 years and older.</p>
   </footer>
 
-  <!-- Vercel Analytics -->
+<script>
+    function enterSite() {
+      var g = document.getElementById('ageGate');
+      if (g) g.classList.add('hidden');
+      document.body.style.overflow = '';
+      try {
+        var days = (window.SMG && window.SMG.ageGateDays) || 30;
+        localStorage.setItem('smgAgeOk', JSON.stringify({ until: Date.now() + days * 86400000 }));
+      } catch (err) {
+        try { sessionStorage.setItem('ageVerified', 'true'); } catch (e2) {}
+      }
+    }
+    function leaveSite() { window.location.href = 'https://www.google.com'; }
+    (function() {
+      var g = document.getElementById('ageGate');
+      if (!g) return;
+      var ok = false;
+      try {
+        var raw = localStorage.getItem('smgAgeOk');
+        if (raw) { var data = JSON.parse(raw); ok = data && data.until && Date.now() < data.until; }
+      } catch (err) {
+        try { ok = sessionStorage.getItem('ageVerified') === 'true'; } catch (e2) {}
+      }
+      if (ok) g.classList.add('hidden');
+      else document.body.style.overflow = 'hidden';
+    })();
+</script>
+  <script>window.SMG = {"ageGateDays": 30, "bookSlugs": []};</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
-      if (!a) return;
-      try { window.va('event', { name: 'amazon_outbound', data: { href: a.href } }); } catch (err) {}
-    });
-  </script>
-
+  <script src="assets/js/site.js"></script>
 <script>function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}</script>
 </body>
 </html>

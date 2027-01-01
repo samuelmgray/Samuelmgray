@@ -63,12 +63,38 @@
       color:var(--gold, #c9a961); background:transparent}
     .ku-btn:hover,.buy-btn-ku:hover{background:var(--gold, #c9a961); color:#0a0a0a}
 
+    
+    .age-gate{position:fixed; inset:0; z-index:10000; background:rgba(10,10,10,.97);
+      display:flex; align-items:center; justify-content:center; padding:2rem}
+    .age-gate.hidden{opacity:0; visibility:hidden; pointer-events:none}
+    .age-gate-box{max-width:430px; text-align:center}
+    .age-gate-box h2{font-family:var(--display, var(--serif)); font-weight:500; margin:0 0 1rem}
+    .age-gate-box p{color:var(--mid-gray, var(--smoke, #888)); margin:0 0 1.6rem}
+    .age-gate-buttons{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap}
+    .age-gate-buttons button{font-family:var(--serif); letter-spacing:.14em; text-transform:uppercase;
+      font-size:.72rem; padding:.7rem 1.2rem; background:transparent; border:1px solid var(--gold, #c9a961);
+      color:var(--gold, #c9a961); cursor:pointer}
+    .age-gate-buttons .btn-leave{border-color:rgba(232,228,218,.22); color:var(--mid-gray, #888)}
+
     .footer{text-align:center; padding:3rem 1.4rem; border-top:1px solid rgba(201,168,76,.14); margin-top:3rem}
     .footer-name{letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin:0 0 1rem}
     .footer-copy, .footer-mature{color:var(--smoke); font-size:.8rem}
   </style>
 </head>
 <body>
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate-box">
+      <h2 id="ageGateTitle">Age Verification</h2>
+      <div class="divider-sm"></div>
+      <p>This site contains mature content intended for adults only. By continuing, you confirm that you are at least 18 years of age.</p>
+      <p class="age-dest" id="ageGateDest"></p>
+      <div class="age-gate-buttons">
+        <button class="btn-enter" type="button" onclick="enterSite()">I Am 18+</button>
+        <button class="btn-leave" type="button" onclick="leaveSite()">Leave</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="nav">
     <a href="index.html" class="nav-logo"><img src="assets/images/Logo/SMG_logo_transparent.png" alt="Samuel M. Gray" class="nav-logo-img" width="120" height="120"></a>
     <div class="nav-links" id="navLinks">
@@ -91,8 +117,9 @@
     <ul>
       <li><strong>Newsletter.</strong> If you subscribe through the MailerLite form, MailerLite receives the email address you enter, and any other fields the form shows. MailerLite sends the newsletter and the exclusive subscriber novella.</li>
       <li><strong>Confessions.</strong> If you use the confessions form, the site sends the confession text and, if you choose to fill them in, a name and an email address. Those submissions are delivered through Formspree to the author. Confessions may be used as story ideas. Do not include information you do not want stored.</li>
-      <li><strong>Age confirmation.</strong> After you confirm you are 18 or older, the browser stores a session flag in <code>sessionStorage</code> so the age gate does not repeat during that visit. This stays on your device.</li>
-      <li><strong>Hosting analytics.</strong> The site uses Vercel Web Analytics, which records aggregated page views and optional outbound Amazon click events. This setup is used without advertising cookies.</li>
+      <li><strong>Age confirmation.</strong> After you confirm you are 18 or older, the browser stores a flag in <code>localStorage</code> for 30 days so the age gate does not repeat during that period. This stays on your device. If storage is blocked, you can still enter for the current page.</li>
+      <li><strong>Campaign source.</strong> If you arrive with UTM parameters, the browser may keep those lowercase source values in <code>sessionStorage</code> for that visit so Amazon clicks can be counted by source. This is not an advertising cookie.</li>
+      <li><strong>Hosting analytics.</strong> The site uses Vercel Web Analytics, which records aggregated page views without advertising cookies. Custom events for Amazon clicks, age-gate entries, free-story endings and newsletter submits are sent only if the Vercel plan includes custom events. Those events contain a book slug, placement, page path and campaign source. They do not contain email addresses, confession text or other form contents.</li>
     </ul>
 
     <h2>Why</h2>
@@ -104,7 +131,7 @@
       <li>Formspree (confessions form delivery).</li>
       <li>Vercel (hosting and Web Analytics).</li>
     </ul>
-    <p>Amazon processes any purchase or Kindle Unlimited reading after you leave this site. This site does not receive your Amazon account details.</p>
+    <p>Amazon processes any purchase or Kindle+ (formerly Kindle Unlimited) reading after you leave this site. This site does not receive your Amazon account details.</p>
 
     <h2>Legal basis</h2>
     <p>Newsletter signup is based on your consent. You can withdraw that consent at any time. Confession submissions are processed because you chose to send them. Analytics are used for the legitimate interest of running and improving the site.</p>
@@ -129,6 +156,8 @@
       <a href="index.html#newsletter">Newsletter</a>
       <a href="index.html#about">About</a>
       <a href="index.html#contact">Contact</a>
+      <a href="links.html">Links</a>
+      <a href="faq.html">FAQ</a>
       <a href="privacy.html">Privacy</a>
     </nav>
     <p class="footer-social"><a href="https://www.amazon.com/stores/Samuel-M.-Gray/author/B0GRPLHMPW" target="_blank" rel="noopener">Amazon author page</a>
@@ -141,16 +170,37 @@
       document.getElementById('navLinks').classList.toggle('open');
     }
   </script>
-  <!-- Vercel Analytics -->
+  <script>window.SMG = {"ageGateDays": 30};</script>
+  <!-- Vercel Analytics: page views on every plan; custom events need Pro or Enterprise. -->
   <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
-      if (!a) return;
-      try { window.va('event', { name: 'amazon_outbound', data: { href: a.href } }); } catch (err) {}
-    });
-  </script>
+  <script src="assets/js/site.js"></script>
 
+<script>
+    function enterSite() {
+      var g = document.getElementById('ageGate');
+      if (g) g.classList.add('hidden');
+      document.body.style.overflow = '';
+      try {
+        var days = (window.SMG && window.SMG.ageGateDays) || 30;
+        localStorage.setItem('smgAgeOk', JSON.stringify({ until: Date.now() + days * 86400000 }));
+      } catch (err) {
+        try { sessionStorage.setItem('ageVerified', 'true'); } catch (e2) {}
+      }
+    }
+    function leaveSite() { window.location.href = 'https://www.google.com'; }
+    (function() {
+      var g = document.getElementById('ageGate');
+      if (!g) return;
+      var ok = false;
+      try {
+        var raw = localStorage.getItem('smgAgeOk');
+        if (raw) { var data = JSON.parse(raw); ok = data && data.until && Date.now() < data.until; }
+      } catch (err) {
+        try { ok = sessionStorage.getItem('ageVerified') === 'true'; } catch (e2) {}
+      }
+      if (ok) g.classList.add('hidden');
+      else document.body.style.overflow = 'hidden';
+    })();
+</script>
 </body>
 </html>
